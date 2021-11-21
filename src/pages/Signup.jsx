@@ -1,8 +1,11 @@
-import React, { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import React, { useContext, useState } from 'react'
+import { NavLink, Navigate } from 'react-router-dom'
+import { UserContext } from '../context/user.context'
 import {signup} from '../services/auth.service'
 
 const Signup = () => {
+    const {currentUser, setCurrentUser, setAccessToken} = useContext(UserContext);
+
     // Fields
     const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
@@ -16,13 +19,17 @@ const Signup = () => {
     const [confirmPasswordError, setConfirmPasswordError] = useState(false);
     const [error, setError] = useState('');
 
+    if (currentUser) {
+        return <Navigate to='/app' />
+    }
+
     const onSubmit = async (e) => {
         e.preventDefault();
 
-        signup(username, email, password).then(() => {
-            // Route to app
+        signup(username, email, password).then(({user, accesToken}) => {
+            setCurrentUser(user);
+            setAccessToken(accesToken);
         }).catch(err => {
-            // User exists
             if(err.response.status === 409) {
                 setError('This username or email is already associated with an account.')
                 return;

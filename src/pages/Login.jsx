@@ -1,9 +1,12 @@
-import React, { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import React, { useContext, useState } from 'react'
+import { NavLink, Navigate } from 'react-router-dom'
 
 import { login } from '../services/auth.service';
+import {UserContext} from '../context/user.context';
 
 const Login = () => {
+    const { currentUser, setCurrentUser, setAccessToken } = useContext(UserContext);
+
     // Fields
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -12,6 +15,10 @@ const Login = () => {
     const [usernameError, setUsernameError] = useState(false);
     const [passwordError, setPasswordError] = useState(false);
     const [error, setError] = useState(false);
+
+    if (currentUser) {
+        return <Navigate to="/app" />
+    }
 
     const onSubmit = async (e) => {
         e.preventDefault();
@@ -26,10 +33,10 @@ const Login = () => {
         }
 
         // Send login request
-        await login(username, password)
-        .then(() => {
-            // Route user to app
-
+        login(username, password)
+        .then(({user, accessToken}) => {
+            setCurrentUser(user);
+            setAccessToken(accessToken);
         })
         .catch(err => {
             setError(true);
