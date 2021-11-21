@@ -7,7 +7,8 @@ const Home = () => {
             <h1>BscScan Cluster Chart</h1>
             <h2>Get proper insight in BSC tokens!</h2>
 
-            <NavLink to="/signup"></NavLink>
+            <NavLink to="/signup">Sign up now!</NavLink>
+            <NavLink to="/login">Or log in instead</NavLink>
         </div>
     )
 }
