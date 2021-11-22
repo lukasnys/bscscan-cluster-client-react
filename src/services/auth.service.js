@@ -41,12 +41,14 @@ const refreshToken = async () => {
             }
         );
 
-        setTimeout(() => {
-            refreshToken();
+        setTimeout(async () => {
+            return await refreshToken();
         }, (5 * 60 * 1000) / 2);
 
         return res.data;
-    } catch (err) {}
+    } catch (err) {
+        throw err;
+    }
 };
 
 export { login, signup, refreshToken };

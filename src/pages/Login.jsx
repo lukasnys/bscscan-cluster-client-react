@@ -4,6 +4,9 @@ import { NavLink, Navigate } from 'react-router-dom'
 import { login } from '../services/auth.service';
 import {UserContext} from '../context/user.context';
 
+import './Form.scss'
+import graph from '../assets/graph-full-screen.svg';
+
 const Login = () => {
     const { currentUser, setCurrentUser, setAccessToken } = useContext(UserContext);
 
@@ -58,28 +61,35 @@ const Login = () => {
     }
 
     return (
-        <div>
-           <form onSubmit={onSubmit}>
-                <div>
-                    <label htmlFor="txtUsername">Username</label>
-                    <input onChange={(e) => changeUsername(e.currentTarget.value)} value={username} type="text" name="txtUsername" id="txtUsername" />
-                </div>
+        <div className="form-page gradient-background">
+            <div className="content-container">
+                
+            <form onSubmit={onSubmit}>
+                    <h1>Log in</h1>
 
-                {usernameError && 'Username is required!'}
+                    <div className="form-element">
+                        <label className="form-label" htmlFor="txtUsername">Username</label>
+                        <input className={`form-control ${usernameError && 'error'}`} onChange={(e) => changeUsername(e.currentTarget.value)} value={username} type="text" name="txtUsername" id="txtUsername" />
+                        <span className="error-text">{usernameError && 'Username is required!'}</span>
+                    </div>
 
-                <div>
-                    <label htmlFor="txtPassword">Password</label>
-                    <input onChange={(e) => changePassword(e.currentTarget.value)} value={password} type="password" name="txtPassword" id="txtPassword" />
-                </div>
 
-                {passwordError && 'Password is required!'}
+                    <div className="form-element">
+                        <label className="form-label" htmlFor="txtPassword">Password</label>
+                        <input className={`form-control ${passwordError && 'error'}`} onChange={(e) => changePassword(e.currentTarget.value)} value={password} type="password" name="txtPassword" id="txtPassword" />
+                        <span className="error-text">{passwordError && 'Password is required!'}</span>
+                    </div>
 
-                {error && 'Incorrect username or password'}
+                    {error && 'Incorrect username or password'}
 
-                <input type="submit" value="Log in" />
-            </form>
+                    <input className="btn" type="submit" value="Log in" />
+                </form>
 
-            <p>Don't have an account? <NavLink to="/signup">Sign up</NavLink> instead</p>
+                <p>Don't have an account? <NavLink to="/signup">Sign up</NavLink> instead</p>
+
+            </div>
+
+            <img className="graph" src={graph} alt="graph" />
 
         </div>
     )

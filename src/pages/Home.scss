@@ -1,0 +1,78 @@
+.home-page {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+
+    h1,
+    h2 {
+        font-family: "Montserrat", "Poppins", sans-serif;
+        text-transform: uppercase;
+        font-weight: bold;
+        color: white;
+    }
+
+    h1 {
+        font-size: 5em;
+    }
+
+    h2 {
+        font-size: 2em;
+        margin-bottom: 2rem;
+    }
+
+    h3 {
+        font-family: "Poppins", sans-serif;
+        color: white;
+        font-weight: 500;
+        margin-bottom: 2rem;
+        font-size: 1.5em;
+        opacity: 0.87;
+    }
+
+    .cta {
+        padding: 16px 32px;
+        background-color: #ff5959;
+        color: black;
+        font-family: "Montserrat";
+        font-weight: bold;
+        display: inline-block;
+        text-transform: uppercase;
+        text-decoration: none;
+        margin-right: 2rem;
+    }
+
+    .loginSpan {
+        color: white;
+    }
+
+    .loginSpan a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .graph {
+        position: absolute;
+        z-index: 0;
+        right: 0;
+        top: 0;
+        height: 100%;
+        padding: 5em 10em 5em 0;
+    }
+
+    html,
+    body,
+    #root {
+        height: 100%;
+    }
+
+    .content-container {
+        margin-left: 10em;
+        margin-bottom: 12.5%;
+        max-width: 50%;
+
+        position: relative;
+        z-index: 5;
+    }
+}

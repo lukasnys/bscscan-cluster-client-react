@@ -1,112 +1,158 @@
-import React, { useContext, useState } from 'react'
-import { NavLink, Navigate } from 'react-router-dom'
-import { UserContext } from '../context/user.context'
-import {signup} from '../services/auth.service'
+import React, { useContext, useState } from "react";
+import { NavLink, Navigate } from "react-router-dom";
+import { UserContext } from "../context/user.context";
+import { signup } from "../services/auth.service";
+
+import "./Form.scss";
+import graph from '../assets/graph-full-screen.svg'
 
 const Signup = () => {
-    const {currentUser, setCurrentUser, setAccessToken} = useContext(UserContext);
+    const { currentUser, setCurrentUser, setAccessToken } = useContext(UserContext);
 
     // Fields
-    const [username, setUsername] = useState('');
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
+    const [username, setUsername] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
 
     // Errors
     const [usernameError, setUsernameError] = useState(false);
     const [emailError, setEmailError] = useState(false);
     const [passwordError, setPasswordError] = useState(false);
     const [confirmPasswordError, setConfirmPasswordError] = useState(false);
-    const [error, setError] = useState('');
+    const [error, setError] = useState("");
 
     if (currentUser) {
-        return <Navigate to='/app' />
+        return <Navigate to="/app" />;
     }
 
-    const onSubmit = async (e) => {
+    const onSubmit = async e => {
         e.preventDefault();
 
-        signup(username, email, password).then(({user, accesToken}) => {
-            setCurrentUser(user);
-            setAccessToken(accesToken);
-        }).catch(err => {
-            if(err.response.status === 409) {
-                setError('This username or email is already associated with an account.')
-                return;
-            }
 
-            setError('Something wen\'t wrong, please try again later');
-        })
-    }
+
+        signup(username, email, password)
+            .then(({ user, accesToken }) => {
+                setCurrentUser(user);
+                setAccessToken(accesToken);
+            })
+            .catch(err => {
+                if (err.response.status === 409) {
+                    setError("This username or email is already associated with an account.");
+                    return;
+                }
+
+                setError("Something wen't wrong, please try again later");
+            });
+    };
 
     const changeUsername = _username => {
-        if(!_username) setUsernameError(true);
+        if (!_username) setUsernameError(true);
         else setUsernameError(false);
 
         setUsername(_username);
-    }
+    };
 
     const changeEmail = _email => {
-        if(!_email) setEmailError(true);
+        if (!_email) setEmailError(true);
         else setEmailError(false);
 
         setEmail(_email);
-    }
+    };
 
     const changePassword = _password => {
-        if(!_password) setPasswordError(true);
+        if (!_password) setPasswordError(true);
         else setPasswordError(false);
 
         setPassword(_password);
-    }
+    };
 
     const changeConfirmPassword = _confirmPassword => {
-        if(!_confirmPassword) setConfirmPasswordError(true);
+        if (!_confirmPassword) setConfirmPasswordError(true);
         else setConfirmPasswordError(false);
 
         setConfirmPassword(_confirmPassword);
-    }
+    };
 
     return (
-        <div>
-            <form onSubmit={onSubmit}>
-                {error && error}
+        <div className="form-page gradient-background">
+            <div className="content-container">
+                <h1>Log in</h1>
 
-                <div>
-                    <label htmlFor="txtUsername">Username</label>
-                    <input value={username} onChange={(e) => changeUsername(e.currentTarget.value)} type="text" name="txtUsername" id="txtUsername" />
-                </div>
+                <form onSubmit={onSubmit}>
+                    {error && error}
 
-                {usernameError && 'username is required'}
+                    <div className="form-element">
+                        <label className="form-label" htmlFor="txtUsername">
+                            Username
+                        </label>
+                        <input
+                            className={`form-control ${usernameError && 'error'}`}
+                            value={username}
+                            onChange={e => changeUsername(e.currentTarget.value)}
+                            type="text"
+                            name="txtUsername"
+                            id="txtUsername"
+                        />
+                        <span className="error-text">{usernameError && "Username is required"}</span>
+                    </div>
 
-                <div>
-                    <label htmlFor="txtEmail">Email address</label>
-                    <input value={email} onChange={(e) => changeEmail(e.currentTarget.value)} type="text" name="txtEmail" id="txtEmail" />
-                </div>
+                    <div className="form-element">
+                        <label className="form-label" htmlFor="txtEmail">
+                            Email address
+                        </label>
+                        <input
+                            className={`form-control ${emailError && 'error'}`}
+                            value={email}
+                            onChange={e => changeEmail(e.currentTarget.value)}
+                            type="text"
+                            name="txtEmail"
+                            id="txtEmail"
+                        />
+                        <span className="error-text">{emailError && "Email is required"}</span>
+                    </div>
 
-                {emailError && 'email is required'}
+                    <div className="form-element">
+                        <label className="form-label" htmlFor="txtPassword">
+                            Password
+                        </label>
+                        <input
+                            className={`form-control ${passwordError && 'error'}`}
+                            value={password}
+                            onChange={e => changePassword(e.currentTarget.value)}
+                            type="password"
+                            name="txtPassword"
+                            id="txtPassword"
+                        />
+                        <span className="error-text">{passwordError && "Password is required"}</span>
+                    </div>
 
-                <div>
-                    <label htmlFor="txtPassword">Password</label>
-                    <input value={password} onChange={(e) => changePassword(e.currentTarget.value)} type="password" name="txtPassword" id="txtPassword" />
-                </div>
+                    <div className="form-element">
+                        <label className="form-label" htmlFor="txtConfirmPassword">
+                            Confirm Password
+                        </label>
+                        <input
+                            className={`form-control ${confirmPasswordError && 'error'}`}
+                            value={confirmPassword}
+                            onChange={e => changeConfirmPassword(e.currentTarget.value)}
+                            type="password"
+                            name="txtConfirmPassword"
+                            id="txtConfirmPassword"
+                        />
+                        <span className="error-text">{(confirmPasswordError && "Password confirmation is required") || (password !== confirmPassword && "Passwords don't match")}</span>
+                    </div>
 
-                {passwordError && 'password is required'}
+                    <input className="btn" type="submit" value="Sign up" />
+                </form>
 
-                <div>
-                    <label htmlFor="txtConfirmPassword">Confirm Password</label>
-                    <input value={confirmPassword} onChange={(e) => changeConfirmPassword(e.currentTarget.value)} type="password" name="txtConfirmPassword" id="txtConfirmPassword" />
-                </div>
+                <p>
+                    Already have an account? <NavLink to="/login">Log in</NavLink> instead
+                </p>
+            </div>
 
-                {confirmPasswordError && 'password confirmation is required'}
-                {password === confirmPassword || 'Passwords don\'t match'}
-
-                <input type="submit" value="Sign up" />
-            </form>
-
-            <p>Already have an account? <NavLink to="/login">Log in</NavLink> instead</p>
+            <img className="graph" src={graph} alt="graph" />
         </div>
-    )
-}
+    );
+};
 
-export default Signup
+export default Signup;
