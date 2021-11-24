@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400&family=Raleway:wght@400;600&display=swap");
+@import "./pages/variables.module.scss";
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    font-family: "Poppins", sans-serif;
+    height: 100%;
+}
+
+#root {
+    height: 100%;
+}
+
+.gradient-background {
+    background: rgb(48, 48, 48);
+    background: -moz-linear-gradient(135deg, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
+    background: -webkit-linear-gradient(135deg, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
+    background: linear-gradient(135deg, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
+}
+
+.form-label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.5;
+    border: 2px solid #fff;
+    border-radius: 0.25rem;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    display: block;
+    width: 100%;
+    background-color: $primary;
+    border: 1px solid transparent;
+    font-family: "Montserrat";
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+input.error {
+    border-color: $error;
+}
+
+.error-text {
+    color: $error;
+}

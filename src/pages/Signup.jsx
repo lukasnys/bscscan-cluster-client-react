@@ -4,7 +4,8 @@ import { UserContext } from "../context/user.context";
 import { signup } from "../services/auth.service";
 
 import "./Form.scss";
-import graph from '../assets/graph-full-screen.svg'
+import graph from "../assets/graph-full-screen.svg";
+import back from "../assets/back-icon.svg";
 
 const Signup = () => {
     const { currentUser, setCurrentUser, setAccessToken } = useContext(UserContext);
@@ -28,8 +29,6 @@ const Signup = () => {
 
     const onSubmit = async e => {
         e.preventDefault();
-
-
 
         signup(username, email, password)
             .then(({ user, accesToken }) => {
@@ -77,7 +76,11 @@ const Signup = () => {
     return (
         <div className="form-page gradient-background">
             <div className="content-container">
-                <h1>Log in</h1>
+                <div className="form-header">
+                    <NavLink to="/"><img src={back} alt="back" /></NavLink>
+                    <h1>Sign up</h1>
+                    <div></div>
+                </div>
 
                 <form onSubmit={onSubmit}>
                     {error && error}
@@ -87,7 +90,7 @@ const Signup = () => {
                             Username
                         </label>
                         <input
-                            className={`form-control ${usernameError && 'error'}`}
+                            className={`form-control ${usernameError && "error"}`}
                             value={username}
                             onChange={e => changeUsername(e.currentTarget.value)}
                             type="text"
@@ -102,7 +105,7 @@ const Signup = () => {
                             Email address
                         </label>
                         <input
-                            className={`form-control ${emailError && 'error'}`}
+                            className={`form-control ${emailError && "error"}`}
                             value={email}
                             onChange={e => changeEmail(e.currentTarget.value)}
                             type="text"
@@ -117,7 +120,7 @@ const Signup = () => {
                             Password
                         </label>
                         <input
-                            className={`form-control ${passwordError && 'error'}`}
+                            className={`form-control ${passwordError && "error"}`}
                             value={password}
                             onChange={e => changePassword(e.currentTarget.value)}
                             type="password"
@@ -132,14 +135,16 @@ const Signup = () => {
                             Confirm Password
                         </label>
                         <input
-                            className={`form-control ${confirmPasswordError && 'error'}`}
+                            className={`form-control ${confirmPasswordError && "error"}`}
                             value={confirmPassword}
                             onChange={e => changeConfirmPassword(e.currentTarget.value)}
                             type="password"
                             name="txtConfirmPassword"
                             id="txtConfirmPassword"
                         />
-                        <span className="error-text">{(confirmPasswordError && "Password confirmation is required") || (password !== confirmPassword && "Passwords don't match")}</span>
+                        <span className="error-text">
+                            {(confirmPasswordError && "Password confirmation is required") || (password !== confirmPassword && "Passwords don't match")}
+                        </span>
                     </div>
 
                     <input className="btn" type="submit" value="Sign up" />

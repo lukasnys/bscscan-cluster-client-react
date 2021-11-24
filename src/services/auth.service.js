@@ -31,24 +31,27 @@ const signup = async (username, email, password) => {
     return res.data;
 };
 
-const refreshToken = async () => {
-    try {
-        const res = await axios.post(
+const refreshToken = async (setCurrentUser, setAccessToken) => {
+    axios
+        .post(
             constants.REFRESH_URL,
             {},
             {
                 withCredentials: true,
             }
-        );
+        )
+        .then(({ data: { user, accessToken } }) => {
+            setTimeout(async () => {
+                return await refreshToken();
+            }, constants.ACCESS_TOKEN_MS / 2);
 
-        setTimeout(async () => {
-            return await refreshToken();
-        }, (5 * 60 * 1000) / 2);
-
-        return res.data;
-    } catch (err) {
-        throw err;
-    }
+            setCurrentUser(user);
+            setAccessToken(accessToken);
+        })
+        .catch(err => {
+            setCurrentUser(null);
+            setAccessToken(null);
+        });
 };
 
 export { login, signup, refreshToken };

@@ -1,0 +1,33 @@
+.dashboard-page {
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    padding: 4rem 2rem;
+
+    h1 {
+        text-align: center;
+        width: 100%;
+        color: white;
+        font-family: "Montserrat", sans-serif;
+        text-transform: uppercase;
+        margin-bottom: 4rem;
+    }
+
+    .form-label {
+        color: white;
+    }
+
+    .form-control {
+        border-radius: 0;
+        flex: 3;
+    }
+
+    .btn {
+        flex: 1;
+    }
+
+    .find-container {
+        display: flex;
+    }
+}
