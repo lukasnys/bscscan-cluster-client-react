@@ -19,7 +19,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "build-production": "react-scripts build && rm -rf /var/www/bscscan-cluster.xyz/public_html/* && mv build/* /var/www/bscscan-cluster.xyz/public_html",
+    "build-production": "react-scripts build && rm -rf /var/www/html/* && mv build/* /var/www/html && cp public/.htaccess /var/www/html/",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
