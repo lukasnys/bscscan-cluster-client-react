@@ -36,12 +36,16 @@ const Signup = () => {
                 setAccessToken(accesToken);
             })
             .catch(err => {
+                if(!err || !err.response) {
+                    setError("Something wen't wrong, please try again later");
+                    return;
+                }
+
                 if (err.response.status === 409) {
                     setError("This username or email is already associated with an account.");
                     return;
                 }
 
-                setError("Something wen't wrong, please try again later");
             });
     };
 
