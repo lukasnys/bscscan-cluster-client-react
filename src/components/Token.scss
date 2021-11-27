@@ -1,0 +1,23 @@
+@import "../variables.module.scss";
+
+.token {
+    cursor: pointer;
+    padding: 2rem;
+    border-radius: 10px;
+    background-color: $primary-bg;
+
+    .token-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        column-gap: 1rem;
+
+        margin-bottom: 0.5rem;
+    }
+
+    img {
+        width: 2rem;
+        height: 2rem;
+        padding: 0.5rem;
+    }
+}

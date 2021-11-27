@@ -42,7 +42,7 @@ const refreshToken = async (setCurrentUser, setAccessToken) => {
         )
         .then(({ data: { user, accessToken } }) => {
             setTimeout(async () => {
-                return await refreshToken();
+                return await refreshToken(setCurrentUser, setAccessToken);
             }, constants.ACCESS_TOKEN_MS / 2);
 
             setCurrentUser(user);

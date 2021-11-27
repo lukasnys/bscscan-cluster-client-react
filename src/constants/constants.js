@@ -10,3 +10,4 @@ export const GRAPH_URL = "http://localhost:4444/holders/graph/:contract";
 export const ACCESS_TOKEN_MS = 10 * 60 * 1000;
 
 export const LOCALSTORAGE_RECENTS = "xyz.bscscan-cluster.recents";
+export const LOCALSTORAGE_FAVORITES = "xyz.bscscan-cluster.favorites";

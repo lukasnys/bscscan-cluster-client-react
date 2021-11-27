@@ -1,5 +1,32 @@
 import * as d3 from "d3";
 
+const onClickHelper = (event, node, graph, onClick) => {
+    const visited = [node.id];
+    const queue = [node.id];
+
+    while (queue.length !== 0) {
+        const current = queue.shift();
+        const links = graph.links.filter(link => link.source.id === current || link.target.id === current);
+
+        for (const link of links) {
+            const neighbor = link.source.id === current ? link.target.id : link.source.id;
+            if (!visited.includes(neighbor)) {
+                queue.push(neighbor);
+                visited.push(neighbor);
+            }
+        }
+    }
+
+    const cluster = graph.holders.filter(h => visited.includes(h.id));
+
+    if (cluster.length !== 1) {
+        node.cluster_quantity = cluster.map(h => h.quantity).reduce((prev, curr) => prev + curr);
+        node.cluster_percentage = cluster.map(h => h.percentage).reduce((prev, curr) => prev + curr);
+    }
+
+    onClick(event, node, cluster);
+};
+
 const drawGraph = (graph, onClick) => {
     const holders = graph.holders;
     const connections = graph.links;
@@ -58,7 +85,9 @@ const drawGraph = (graph, onClick) => {
         .attr("fill", "#dd4854")
         .attr("stroke", "#dd4854")
         .call(drag(simulation))
-        .on("click", onClick);
+        .on("click", (e, n) => {
+            onClickHelper(e, n, graph, onClick);
+        });
 
     const link = svg.selectAll("line").data(connections).enter().append("line").style("stroke", "#ffffff");
 

@@ -1,5 +1,73 @@
+@import "../variables.module.scss";
+
 .main-page {
-    height: 100%;
+    height: 100;
+
+    .token-container {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+
+        color: white;
+
+        display: flex;
+        flex-direction: column;
+        row-gap: 0.5rem;
+
+        .header-container {
+            display: flex;
+            column-gap: 0.5rem;
+        }
+
+        .container {
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: $primary-bg-opacity;
+        }
+
+        img {
+            height: 1.5rem;
+            width: 1.5rem;
+        }
+
+        .icon-container {
+            height: 3rem;
+            width: 3rem;
+        }
+
+        .text-container {
+            padding: 0 1.5rem;
+        }
+    }
+
+    .wallet-container {
+        top: 1rem;
+        right: 1rem;
+        padding: 2rem;
+        border-radius: 10px;
+        background: $primary-bg-opacity;
+
+        .wallet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            column-gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        img {
+            cursor: pointer;
+            width: 2rem;
+            height: 2rem;
+            padding: 0.5rem;
+        }
+
+        a {
+            color: white;
+            opacity: 0.87;
+        }
+    }
 
     #dataViz,
     svg {
@@ -10,6 +78,11 @@
     circle {
         fill-opacity: 0.5;
         stroke-width: 3px;
+    }
+
+    circle.active {
+        stroke-width: 3px;
+        stroke: white;
     }
 
     line {

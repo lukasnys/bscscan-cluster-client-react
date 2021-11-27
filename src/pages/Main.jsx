@@ -1,32 +1,121 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Navigate, useParams } from "react-router";
+import { useParams } from "react-router";
+import { NavLink, useLocation } from "react-router-dom";
 
 import { UserContext } from "../context/user.context";
 import drawGraph from "../helpers/graph";
 import { getGraph } from "../services/graph.service";
+import { removeRecent, addRecent } from "../services/localstorage.service";
+
+import back from "../assets/back-icon.svg";
+import close from "../assets/close.svg";
+import bscscan from "../assets/bscscan-logo.svg";
 
 import "./Main.scss";
 
 const Main = () => {
     const { accessToken } = useContext(UserContext);
-    const {contract} = useParams();
+    const { contract } = useParams();
+    const location = useLocation();
 
-    const selectCluster = (event, i, nodes) => {
-        console.log(event, i, nodes);
-    }
+    const [token, setToken] = useState();
+
+    const [wallet, setWallet] = useState();
+
+    const removeActiveClasses = () => {
+        const circles = document.querySelectorAll(".active");
+        for (const circle of circles) {
+            circle.classList.remove("active");
+        }
+    };
+
+    const selectCluster = (event, node, cluster) => {
+        removeActiveClasses();
+
+        event.target.classList.add("active");
+
+        setWallet(node);
+    };
+
+    const deselectCluster = () => {
+        removeActiveClasses();
+        setWallet(null);
+    };
+
+    const setTokenHelper = token => {
+        removeRecent(token);
+        addRecent(token);
+        setToken(token);
+    };
+
+    const shortenText = (text, n, offset = 3) => {
+        if (text.length < n + offset) return text;
+        return text.substring(0, n - offset) + "..." + text.substring(text.length - offset, text.length);
+    };
 
     useEffect(() => {
-        if(!accessToken) return;
+        if (!accessToken) return;
 
-        getGraph(contract, accessToken).then(graph => {
-            drawGraph(graph, selectCluster);
-        }).catch(err => {
-            console.error('something went wrong')
-        })
+        if (location.state) {
+            // Passed from dashboard
+            const { token, holders, links } = location.state;
+
+            setTokenHelper(token);
+
+            drawGraph({ holders, links }, selectCluster);
+            return;
+        }
+
+        getGraph(contract, accessToken)
+            .then(data => {
+                // Someone else is scraping that token
+                if (!data) return;
+
+                const { token, holders, links } = data;
+
+                setTokenHelper(token);
+
+                drawGraph({ holders: data.holders, links: data.links }, selectCluster);
+            })
+            .catch(err => {
+                console.error(err);
+                console.error("something went wrong");
+            });
     }, [accessToken]);
 
     return (
         <div className="main-page gradient-background">
+            {token && (
+                <div className="token-container">
+                    <div className="header-container">
+                        <NavLink to=".." className="container icon-container">
+                            <img src={back} alt="Back" />
+                        </NavLink>
+                        <div className="container text-container">
+                            <h2>{token.name}</h2>
+                        </div>
+
+                        <a className="container icon-container" href={`https://bscscan.com/token/${token.token_address}`} target="_blank">
+                            <img src={bscscan} alt="bscscan-logo" />
+                        </a>
+                    </div>
+
+                    {wallet && (
+                        <div className="wallet-container">
+                            <div className="wallet-header">
+                                <h2>Selected wallet</h2>
+                                <img src={close} alt="Close" onClick={deselectCluster} />
+                            </div>
+                            <a target="_blank" href={`https://bscscan.com/token/${token.token_address}?a=${wallet.holder_address}`}>
+                                {shortenText(wallet.holder_address, 20)}
+                            </a>
+                            <p>Percentage: {wallet.percentage.toFixed(2)}%</p>
+                            {wallet.cluster_percentage && <p>Cluster percentage: {wallet.cluster_percentage.toFixed(2)}%</p>}
+                        </div>
+                    )}
+                </div>
+            )}
+
             <div id="dataViz"></div>
         </div>
     );
