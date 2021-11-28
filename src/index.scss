@@ -25,6 +25,13 @@ html {
     background: linear-gradient(135deg, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
 }
 
+.gradient-background-circle {
+    background: rgb(48, 48, 48);
+    background: -moz-radial-gradient(circle, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
+    background: -webkit-radial-gradient(circle, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
+    background: radial-gradient(circle, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
+}
+
 .form-label {
     display: inline-block;
     margin-bottom: 0.5rem;

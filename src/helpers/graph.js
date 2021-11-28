@@ -71,7 +71,7 @@ const drawGraph = (graph, onClick) => {
             d.fy = null;
         }
 
-        return d3.drag().on("start", dragstarted).on("drag", dragged).on("end", dragended).on;
+        return d3.drag().on("start", dragstarted).on("drag", dragged).on("end", dragended);
     };
 
     const svg = d3.select("#dataViz").append("svg").attr("width", width).attr("height", height).call(zoom).append("g");

@@ -84,7 +84,7 @@ const Main = () => {
     }, [accessToken, contract, location.state]);
 
     return (
-        <div className="main-page gradient-background">
+        <div className="main-page gradient-background-circle">
             {token && (
                 <div className="token-container">
                     <div className="header-container">
