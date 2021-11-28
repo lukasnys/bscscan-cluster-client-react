@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, NavLink } from "react-router-dom";
 
 import "./Dashboard.scss";
 import logoutIcon from '../assets/logout.svg'
@@ -91,7 +91,7 @@ const Dashboard = () => {
     return (
         <div className="dashboard-page gradient-background">
             <div className="header">
-                <div onClick={() => {logoutCurrentUser()}} className="header-btn"><img src={backIcon} alt="logout" /><span>Back</span></div>
+                <NavLink to="/" className="header-btn"><img src={backIcon} alt="logout" /><span>Back</span></NavLink>
                 <h1>Dashboard</h1>
                 <div onClick={() => {logoutCurrentUser()}} className="header-btn"><span>Logout</span><img src={logoutIcon} alt="logout" /></div>
             </div>
