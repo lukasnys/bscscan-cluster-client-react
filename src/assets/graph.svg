@@ -1,33 +1,33 @@
 <svg width="367" height="909" viewBox="0 0 367 909" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="72.5" cy="583.5" r="50.5" fill="white" />
-    <ellipse cx="210.5" cy="575" rx="17.5" ry="18" fill="white" />
-    <circle cx="21.5" cy="742.5" r="21.5" fill="white" />
-    <circle cx="227.5" cy="887.5" r="21.5" fill="white" />
-    <ellipse cx="304" cy="619.5" rx="18" ry="17.5" fill="white" />
-    <circle cx="49.5" cy="865.5" r="27.5" fill="white" />
-    <ellipse cx="349.5" cy="721" rx="17.5" ry="18" fill="white" />
-    <line x1="176.162" y1="791.454" x2="234.162" y2="702.454" stroke="white" stroke-width="2" />
-    <line x1="177" y1="791" x2="279" y2="791" stroke="white" stroke-width="2" />
-    <line x1="176.073" y1="792.375" x2="140.073" y2="703.375" stroke="white" stroke-width="2" />
-    <line x1="209.428" y1="574.096" x2="304.428" y2="619.096" stroke="white" stroke-width="2" />
-    <line x1="304.91" y1="619.586" x2="350.91" y2="720.586" stroke="white" stroke-width="2" />
-    <circle cx="235" cy="703" r="26" fill="#FF5959" />
-    <circle cx="141" cy="703" r="18" fill="#FF5959" />
-    <circle cx="279" cy="792" r="18" fill="#FF5959" />
-    <circle cx="177" cy="792" r="36" fill="#FF5959" />
-    <circle cx="113.5" cy="113.5" r="19.5" fill="white" />
-    <ellipse cx="210.5" cy="18" rx="17.5" ry="18" fill="white" />
-    <circle cx="21.5" cy="185.5" r="21.5" fill="white" />
-    <circle cx="321.5" cy="321.5" r="21.5" fill="white" />
-    <ellipse cx="304" cy="62.5" rx="18" ry="17.5" fill="white" />
-    <circle cx="131.5" cy="343.5" r="27.5" fill="white" />
-    <ellipse cx="349.5" cy="164" rx="17.5" ry="18" fill="white" />
-    <line x1="176.162" y1="234.454" x2="234.162" y2="145.454" stroke="white" stroke-width="2" />
-    <line x1="177" y1="234" x2="279" y2="234" stroke="white" stroke-width="2" />
-    <line x1="209.428" y1="17.0963" x2="304.428" y2="62.0963" stroke="white" stroke-width="2" />
-    <circle cx="235" cy="146" r="26" fill="white" />
-    <circle cx="279" cy="235" r="18" fill="white" />
-    <circle cx="177" cy="235" r="36" fill="white" />
-    <line x1="132.971" y1="343.238" x2="73.9713" y2="584.238" stroke="white" stroke-width="2" />
-    <line x1="209.707" y1="18.7071" x2="114.707" y2="113.707" stroke="white" stroke-width="2" />
+<circle cx="294.5" cy="325.5" r="50.5" transform="rotate(-180 294.5 325.5)" fill="white"/>
+<ellipse cx="156.5" cy="334" rx="17.5" ry="18" transform="rotate(-180 156.5 334)" fill="white"/>
+<circle cx="345.5" cy="166.5" r="21.5" transform="rotate(-180 345.5 166.5)" fill="white"/>
+<circle cx="139.5" cy="21.5" r="21.5" transform="rotate(-180 139.5 21.5)" fill="white"/>
+<ellipse cx="63" cy="289.5" rx="18" ry="17.5" transform="rotate(-180 63 289.5)" fill="white"/>
+<circle cx="317.5" cy="43.5001" r="27.5" transform="rotate(-180 317.5 43.5001)" fill="white"/>
+<ellipse cx="17.5" cy="188" rx="17.5" ry="18" transform="rotate(-180 17.5 188)" fill="white"/>
+<line x1="190.838" y1="117.546" x2="132.838" y2="206.546" stroke="white" stroke-width="2"/>
+<line x1="190" y1="118" x2="88" y2="118" stroke="white" stroke-width="2"/>
+<line x1="190.927" y1="116.625" x2="226.927" y2="205.625" stroke="white" stroke-width="2"/>
+<line x1="157.572" y1="334.904" x2="62.5719" y2="289.904" stroke="white" stroke-width="2"/>
+<line x1="62.0899" y1="289.414" x2="16.0899" y2="188.414" stroke="white" stroke-width="2"/>
+<circle cx="132" cy="206" r="26" transform="rotate(-180 132 206)" fill="#FF5959"/>
+<circle cx="226" cy="206" r="18" transform="rotate(-180 226 206)" fill="#FF5959"/>
+<circle cx="88" cy="117" r="18" transform="rotate(-180 88 117)" fill="#FF5959"/>
+<circle cx="190" cy="117" r="36" transform="rotate(-180 190 117)" fill="#FF5959"/>
+<circle cx="253.5" cy="795.5" r="19.5" transform="rotate(-180 253.5 795.5)" fill="white"/>
+<ellipse cx="156.5" cy="891" rx="17.5" ry="18" transform="rotate(-180 156.5 891)" fill="white"/>
+<circle cx="345.5" cy="723.5" r="21.5" transform="rotate(-180 345.5 723.5)" fill="white"/>
+<circle cx="45.5" cy="587.5" r="21.5" transform="rotate(-180 45.5 587.5)" fill="white"/>
+<ellipse cx="63" cy="846.5" rx="18" ry="17.5" transform="rotate(-180 63 846.5)" fill="white"/>
+<circle cx="235.5" cy="565.5" r="27.5" transform="rotate(-180 235.5 565.5)" fill="white"/>
+<ellipse cx="17.5" cy="745" rx="17.5" ry="18" transform="rotate(-180 17.5 745)" fill="white"/>
+<line x1="190.838" y1="674.546" x2="132.838" y2="763.546" stroke="white" stroke-width="2"/>
+<line x1="190" y1="675" x2="88" y2="675" stroke="white" stroke-width="2"/>
+<line x1="157.572" y1="891.904" x2="62.5719" y2="846.904" stroke="white" stroke-width="2"/>
+<circle cx="132" cy="763" r="26" transform="rotate(-180 132 763)" fill="white"/>
+<circle cx="88" cy="674" r="18" transform="rotate(-180 88 674)" fill="white"/>
+<circle cx="190" cy="674" r="36" transform="rotate(-180 190 674)" fill="white"/>
+<line x1="234.029" y1="565.762" x2="293.029" y2="324.762" stroke="white" stroke-width="2"/>
+<line x1="157.293" y1="890.293" x2="252.293" y2="795.293" stroke="white" stroke-width="2"/>
 </svg>
