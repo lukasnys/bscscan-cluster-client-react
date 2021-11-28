@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import "./Dashboard.scss";
 import logoutIcon from '../assets/logout.svg'
+import backIcon from '../assets/back-icon.svg'
 
 import { getGraph } from "../services/graph.service";
 import { logout } from '../services/auth.service';
@@ -90,8 +91,9 @@ const Dashboard = () => {
     return (
         <div className="dashboard-page gradient-background">
             <div className="header">
+                <div onClick={() => {logoutCurrentUser()}} className="header-btn"><img src={backIcon} alt="logout" /><span>Back</span></div>
                 <h1>Dashboard</h1>
-                <div onClick={() => {logoutCurrentUser()}} className="logout-btn">Logout <img src={logoutIcon} alt="logout" /></div>
+                <div onClick={() => {logoutCurrentUser()}} className="header-btn"><span>Logout</span><img src={logoutIcon} alt="logout" /></div>
             </div>
 
             <div className="section">

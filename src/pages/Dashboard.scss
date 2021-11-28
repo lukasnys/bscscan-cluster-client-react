@@ -13,7 +13,7 @@
         align-items: center;
         margin-bottom: 4rem;
 
-        .logout-btn {
+        .header-btn {
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -24,7 +24,11 @@
             background-color: $primary-bg;
 
             border-radius: 10px;
-            padding: 0 1rem;
+
+            span {
+                display: none;
+                font-weight: bold;
+            }
 
             img {
                 width: 3rem;
@@ -66,5 +70,21 @@
         display: flex;
         border-radius: 10px;
         overflow: hidden;
+    }
+
+    @media (min-width: 890px) {
+        .header .header-btn {
+            span {
+                display: unset;
+            }
+        }
+
+        .header-btn:first-child {
+            padding-right: 1rem;
+        }
+
+        .header-btn:last-child {
+            padding-left: 1rem;
+        }
     }
 }
