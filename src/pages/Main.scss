@@ -69,9 +69,10 @@
         }
     }
 
-    #dataViz {
-        height: 100%;
-        width: 100%;
+    #dataViz,
+    svg {
+        height: 100vh;
+        width: 100vw;
     }
 
     circle {

@@ -10,7 +10,7 @@ const PrivateRoute = ({ children }) => {
     useEffect(() => {
         if (loaded && !currentUser) setRedirect(true);
         if (!loaded) setLoaded(true);
-    }, [currentUser, loaded]);
+    }, [currentUser]);
 
     return (redirect ? <Navigate to="/login" /> : <Outlet/> );
 };

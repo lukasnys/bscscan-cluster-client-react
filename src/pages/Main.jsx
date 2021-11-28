@@ -48,9 +48,9 @@ const Main = () => {
     useEffect(() => {
         const selectCluster = (event, node, cluster) => {
             removeActiveClasses();
-    
+
             event.target.classList.add("active");
-    
+
             setWallet(node);
         };
 
@@ -95,7 +95,12 @@ const Main = () => {
                             <h2>{token.name}</h2>
                         </div>
 
-                        <a className="container icon-container" href={`https://bscscan.com/token/${token.token_address}`} rel="noopener noreferrer" target="_blank">
+                        <a
+                            className="container icon-container"
+                            href={`https://bscscan.com/token/${token.token_address}`}
+                            rel="noopener noreferrer"
+                            target="_blank"
+                        >
                             <img src={bscscan} alt="bscscan-logo" />
                         </a>
                     </div>
