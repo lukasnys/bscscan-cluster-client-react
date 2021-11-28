@@ -71,7 +71,7 @@ const drawGraph = (graph, onClick) => {
             d.fy = null;
         }
 
-        return d3.drag().on("start", dragstarted).on("drag", dragged).on("end", dragended);
+        return d3.drag().on("start", dragstarted).on("drag", dragged).on("end", dragended).on;
     };
 
     const svg = d3.select("#dataViz").append("svg").attr("width", width).attr("height", height).call(zoom).append("g");
@@ -82,6 +82,7 @@ const drawGraph = (graph, onClick) => {
         .enter()
         .append("circle")
         .attr("r", e => 15 * Math.sqrt(e.percentage))
+        .attr("data-id", e => e.id)
         .attr("fill", "#dd4854")
         .attr("stroke", "#dd4854")
         .call(drag(simulation))
