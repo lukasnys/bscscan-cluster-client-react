@@ -66,6 +66,11 @@
         color: white;
         text-align: center;
         font-size: 0.85rem;
+
+        span {
+            cursor: pointer;
+            font-weight: bold;
+        }
     }
 
     .loginSpan a {

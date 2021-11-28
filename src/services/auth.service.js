@@ -16,6 +16,19 @@ const login = async (username, password) => {
     return res.data;
 };
 
+const logout = async (setCurrentUser, setAccessToken) => {
+    setCurrentUser(null);
+    setAccessToken(null);
+
+    await axios.post(
+        constants.LOGOUT_URL,
+        {},
+        {
+            withCredentials: true,
+        }
+    );
+};
+
 const signup = async (username, email, password) => {
     const res = await axios.post(
         constants.SIGNUP_URL,
@@ -54,4 +67,4 @@ const refreshToken = async (setCurrentUser, setAccessToken) => {
         });
 };
 
-export { login, signup, refreshToken };
+export { login, logout, signup, refreshToken };
