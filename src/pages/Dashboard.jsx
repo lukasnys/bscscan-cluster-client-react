@@ -1,14 +1,17 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import "./Dashboard.scss";
+import logoutIcon from '../assets/logout.svg'
 
 import { getGraph } from "../services/graph.service";
+import { logout } from '../services/auth.service';
 import { getRecents, addRecent, removeRecent, getFavorites, removeFavorite } from "../services/localstorage.service";
 import { UserContext } from "../context/user.context";
 import Tokens from "../components/Tokens";
 
 const Dashboard = () => {
-    const { accessToken } = useContext(UserContext);
+    const { accessToken, setCurrentUser, setAccessToken } = useContext(UserContext);
 
     const [loading, setLoading] = useState(false);
     const [contract, setContract] = useState("");
@@ -49,6 +52,11 @@ const Dashboard = () => {
             });
     };
 
+    const logoutCurrentUser = async () => {
+        navigate('/');
+        await logout(setCurrentUser, setAccessToken);
+    }
+
     const selectToken = token => {
         getGraphNavigate(token.token_address, accessToken);
     };
@@ -81,7 +89,10 @@ const Dashboard = () => {
 
     return (
         <div className="dashboard-page gradient-background">
-            <h1>Dashboard</h1>
+            <div className="header">
+                <h1>Dashboard</h1>
+                <div onClick={() => {logoutCurrentUser()}} className="logout-btn">Logout <img src={logoutIcon} alt="logout" /></div>
+            </div>
 
             <div className="section">
                 <h2>Search by Token Address</h2>
