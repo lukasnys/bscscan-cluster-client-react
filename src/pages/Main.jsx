@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { NavLink, useLocation } from "react-router-dom";
 
 import { UserContext } from "../context/user.context";
@@ -12,6 +12,8 @@ import close from "../assets/close.svg";
 import bscscan from "../assets/bscscan-logo.svg";
 
 import "./Main.scss";
+import ReactModal from "react-modal";
+import LoadingModal from "../components/LoadingModal";
 
 const Main = () => {
     const { accessToken } = useContext(UserContext);
@@ -19,8 +21,14 @@ const Main = () => {
     const location = useLocation();
 
     const [token, setToken] = useState();
-
     const [wallet, setWallet] = useState();
+
+    const [graph, setGraph] = useState({});
+
+    const [loading, setLoading] = useState(false);
+    const [openTokenInformation, setOpenTokenInformation] = useState(false);
+
+    const navigate = useNavigate();
 
     const removeActiveClasses = () => {
         const circles = document.querySelectorAll(".active");
@@ -46,6 +54,8 @@ const Main = () => {
     };
 
     useEffect(() => {
+        ReactModal.setAppElement('#root')
+
         const selectCluster = (event, node, cluster) => {
             removeActiveClasses();
 
@@ -61,37 +71,50 @@ const Main = () => {
             const { token, holders, links } = location.state;
 
             setTokenHelper(token);
+            setGraph({holders, links});
 
             drawGraph({ holders, links }, selectCluster);
             return;
         }
 
+        setLoading(true);
         getGraph(contract, accessToken)
             .then(data => {
+                setLoading(false);
+                
                 // Someone else is scraping that token
                 if (!data) return;
 
                 const { token, holders, links } = data;
 
                 setTokenHelper(token);
+                setGraph({holders, links});
 
                 drawGraph({ holders, links }, selectCluster);
             })
             .catch(err => {
-                console.error(err);
-                console.error("something went wrong");
+                setLoading(false);
+                navigate("/app");
             });
     }, [accessToken, contract, location.state]);
 
     return (
         <div className="main-page gradient-background-circle">
+            <LoadingModal isOpen={loading}/>
+            
+            {!!token && <ReactModal onRequestClose={() => setOpenTokenInformation(false)} overlayClassName="main-token-modal-overlay" className="main-token-modal-content" isOpen={openTokenInformation}>
+                <h1>{token.name}</h1>
+                <h2>{token.symbol}</h2>
+                <h3>{token.decimals}</h3>
+            </ReactModal>}
+
             {token && (
                 <div className="token-container">
                     <div className="header-container">
                         <NavLink to=".." className="container icon-container">
                             <img src={back} alt="Back" />
                         </NavLink>
-                        <div className="container text-container">
+                        <div onClick={() => {setOpenTokenInformation(true)}} className="container text-container">
                             <h2>{token.name}</h2>
                         </div>
 

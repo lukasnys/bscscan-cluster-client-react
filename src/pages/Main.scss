@@ -1,5 +1,24 @@
 @import "../variables.module.scss";
 
+.main-token-modal-overlay {
+    display: grid;
+    place-items: center;
+
+    background-color: $primary-bg-opacity;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.main-token-modal-content {
+    color: white;
+    padding: 2rem;
+    background: $primary-bg;
+}
+
 .main-page {
     height: 100;
 

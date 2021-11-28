@@ -4,14 +4,13 @@ import { useNavigate, NavLink } from "react-router-dom";
 import "./Dashboard.scss";
 import logoutIcon from '../assets/logout.svg'
 import backIcon from '../assets/back-icon.svg'
-import spinner from '../assets/spinner.svg'
 
 import { getGraph } from "../services/graph.service";
 import { logout } from '../services/auth.service';
 import { getRecents, addRecent, removeRecent, getFavorites, removeFavorite } from "../services/localstorage.service";
 import { UserContext } from "../context/user.context";
 import Tokens from "../components/Tokens";
-import ReactModal from "react-modal";
+import LoadingModal from "../components/LoadingModal";
 
 const Dashboard = () => {
     const { accessToken, setCurrentUser, setAccessToken } = useContext(UserContext);
@@ -26,8 +25,6 @@ const Dashboard = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        ReactModal.setAppElement('#root');
-
         setRecents(getRecents());
         setFavorites(getFavorites());
     }, []);
@@ -99,11 +96,7 @@ const Dashboard = () => {
 
     return (
         <div className="dashboard-page gradient-background">
-            <ReactModal overlayClassName="dashboard-modal-overlay" className="dashboard-modal-content" isOpen={loading}>
-                <img src={spinner} alt="loading-spinner" />
-                <h4>Please wait while we're getting the data.</h4>
-                <p>This might take a minute if you're the first one requesting this token.</p>
-            </ReactModal>
+            <LoadingModal isOpen={loading} />
 
             <div className="header">
                 <NavLink to="/" className="header-btn"><img src={backIcon} alt="logout" /><span>Back</span></NavLink>
