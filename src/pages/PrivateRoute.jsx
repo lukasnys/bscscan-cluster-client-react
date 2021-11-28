@@ -1,8 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Route, Navigate, Outlet } from "react-router";
+import { Navigate, Outlet } from "react-router";
 import { UserContext } from "../context/user.context";
 
-const PrivateRoute = ({ children, ...rest }) => {
+const PrivateRoute = ({ children }) => {
     const { currentUser } = useContext(UserContext);
     const [loaded, setLoaded] = useState(false);
     const [redirect, setRedirect] = useState(false);
@@ -10,7 +10,7 @@ const PrivateRoute = ({ children, ...rest }) => {
     useEffect(() => {
         if (loaded && !currentUser) setRedirect(true);
         if (!loaded) setLoaded(true);
-    }, [currentUser]);
+    }, [currentUser, loaded]);
 
     return (redirect ? <Navigate to="/login" /> : <Outlet/> );
 };

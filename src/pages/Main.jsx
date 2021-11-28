@@ -29,14 +29,6 @@ const Main = () => {
         }
     };
 
-    const selectCluster = (event, node, cluster) => {
-        removeActiveClasses();
-
-        event.target.classList.add("active");
-
-        setWallet(node);
-    };
-
     const deselectCluster = () => {
         removeActiveClasses();
         setWallet(null);
@@ -54,6 +46,14 @@ const Main = () => {
     };
 
     useEffect(() => {
+        const selectCluster = (event, node, cluster) => {
+            removeActiveClasses();
+    
+            event.target.classList.add("active");
+    
+            setWallet(node);
+        };
+
         if (!accessToken) return;
 
         if (location.state) {
@@ -75,13 +75,13 @@ const Main = () => {
 
                 setTokenHelper(token);
 
-                drawGraph({ holders: data.holders, links: data.links }, selectCluster);
+                drawGraph({ holders, links }, selectCluster);
             })
             .catch(err => {
                 console.error(err);
                 console.error("something went wrong");
             });
-    }, [accessToken]);
+    }, [accessToken, contract, location.state]);
 
     return (
         <div className="main-page gradient-background">
@@ -95,7 +95,7 @@ const Main = () => {
                             <h2>{token.name}</h2>
                         </div>
 
-                        <a className="container icon-container" href={`https://bscscan.com/token/${token.token_address}`} target="_blank">
+                        <a className="container icon-container" href={`https://bscscan.com/token/${token.token_address}`} rel="noopener noreferrer" target="_blank">
                             <img src={bscscan} alt="bscscan-logo" />
                         </a>
                     </div>
@@ -106,7 +106,7 @@ const Main = () => {
                                 <h2>Selected wallet</h2>
                                 <img src={close} alt="Close" onClick={deselectCluster} />
                             </div>
-                            <a target="_blank" href={`https://bscscan.com/token/${token.token_address}?a=${wallet.holder_address}`}>
+                            <a target="_blank" rel="noopener noreferrer" href={`https://bscscan.com/token/${token.token_address}?a=${wallet.holder_address}`}>
                                 {shortenText(wallet.holder_address, 20)}
                             </a>
                             <p>Percentage: {wallet.percentage.toFixed(2)}%</p>
