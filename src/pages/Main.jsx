@@ -24,6 +24,7 @@ const Main = () => {
     const [wallet, setWallet] = useState();
 
     const [graph, setGraph] = useState({});
+    const [filteredHolders, setFilteredHolders] = useState({});
 
     const [loading, setLoading] = useState(false);
     const [openTokenInformation, setOpenTokenInformation] = useState(false);
@@ -73,7 +74,8 @@ const Main = () => {
             setTokenHelper(token);
             setGraph({holders, links});
 
-            drawGraph({ holders, links }, selectCluster);
+            const realHolders = holders.filter(h => !h.is_contract && !h.name);
+            drawGraph({ holders: realHolders, links }, selectCluster);
             return;
         }
 
@@ -87,10 +89,12 @@ const Main = () => {
 
                 const { token, holders, links } = data;
 
+                
                 setTokenHelper(token);
                 setGraph({holders, links});
-
-                drawGraph({ holders, links }, selectCluster);
+                
+                const realHolders = holders.filter(h => !h.is_contract && !h.name);
+                drawGraph({ holders: realHolders, links }, selectCluster);
             })
             .catch(err => {
                 setLoading(false);
@@ -106,6 +110,11 @@ const Main = () => {
                 <h1>{token.name}</h1>
                 <h2>{token.symbol}</h2>
                 <h3>{token.decimals}</h3>
+
+                <h4>Hidden holders</h4>
+                {graph.holders.filter(h => h.name || h.is_contract).map(holder => <div>
+                    {holder.name || holder.holder_address}
+                </div>)}
             </ReactModal>}
 
             {token && (

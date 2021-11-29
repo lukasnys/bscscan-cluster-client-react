@@ -31,6 +31,9 @@ const drawGraph = (graph, onClick) => {
     const holders = graph.holders;
     const connections = graph.links;
 
+    // Map source, target properties => index in holders array instead of to id
+    connections.map(c => ({ source: holders.findIndex(h => h.id === c.source), target: holders.findIndex(h => h.id === c.target) }));
+
     const width = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
     const height = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
 
@@ -42,7 +45,9 @@ const drawGraph = (graph, onClick) => {
             "link",
             d3
                 .forceLink()
-                .id(d => d.id)
+                .id(function (d) {
+                    return d.id;
+                })
                 .links(connections)
         )
         .force("charge", d3.forceManyBody().strength(-50).distanceMax(250))
