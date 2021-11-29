@@ -112,7 +112,7 @@ const Main = () => {
                 <h3>{token.decimals}</h3>
 
                 <h4>Hidden holders</h4>
-                {graph.holders.filter(h => h.name || h.is_contract).map(holder => <div>
+                {!!graph && !!graph.holders && graph.holders.filter(h => h.name || h.is_contract).map(holder => <div>
                     {holder.name || holder.holder_address}
                 </div>)}
             </ReactModal>}
