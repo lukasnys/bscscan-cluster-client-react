@@ -53,16 +53,16 @@ const Main = () => {
         return text.substring(0, n - offset) + "..." + text.substring(text.length - offset, text.length);
     };
 
+    const selectCluster = (event, node, cluster) => {
+        removeActiveClasses();
+
+        event.target.classList.add("active");
+
+        setWallet(node);
+    };
+
     useEffect(() => {
         ReactModal.setAppElement('#root')
-
-        const selectCluster = (event, node, cluster) => {
-            removeActiveClasses();
-
-            event.target.classList.add("active");
-
-            setWallet(node);
-        };
 
         if (!accessToken) return;
 
