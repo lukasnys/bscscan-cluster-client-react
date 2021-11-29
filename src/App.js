@@ -1,6 +1,5 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import { hotjar } from "react-hotjar";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -12,10 +11,6 @@ import PrivateRoute from "./pages/PrivateRoute";
 import Dashboard from "./pages/Dashboard";
 
 function App() {
-    useEffect(() => {
-        hotjar.initialize("2724606", 6);
-    }, []);
-
     return (
         <UserProvider>
             <Router>

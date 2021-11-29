@@ -12,7 +12,6 @@
     "react": "^17.0.2",
     "react-d3-library": "^1.1.8",
     "react-dom": "^17.0.2",
-    "react-hotjar": "^4.0.0",
     "react-modal": "^3.14.4",
     "react-router-dom": "^6.0.2",
     "react-scripts": "^3.4.4",
