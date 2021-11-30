@@ -7,6 +7,7 @@ import "./Form.scss";
 import graph from "../assets/graph-full-screen.svg";
 import back from "../assets/back-icon.svg";
 import eye from "../assets/eye.svg";
+import PasswordStrength from "../components/PasswordStrength";
 
 const Signup = () => {
     const { currentUser, setCurrentUser, setAccessToken } = useContext(UserContext);
@@ -15,17 +16,16 @@ const Signup = () => {
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [confirmPassword, setConfirmPassword] = useState("");
 
     const [showPassword, setShowPassword] = useState(false);
-    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [passwordFocus, setPasswordFocus] = useState(false);
+    const [passwordValidity, setPasswordValidity] = useState(false);
 
     // Errors
+    const [error, setError] = useState("");
     const [usernameError, setUsernameError] = useState(false);
     const [emailError, setEmailError] = useState(false);
     const [passwordError, setPasswordError] = useState(false);
-    const [confirmPasswordError, setConfirmPasswordError] = useState(false);
-    const [error, setError] = useState("");
 
     if (currentUser) {
         return <Navigate to="/app" />;
@@ -33,6 +33,13 @@ const Signup = () => {
 
     const onSubmit = async e => {
         e.preventDefault();
+
+        if (!username || !email || !password) {
+            if(!username) setUsernameError(true);
+            if(!email) setEmailError(true);
+            if(!password) setPasswordError(true);
+            return;
+        }
 
         signup(username, email, password)
             .then(({ user, accesToken }) => {
@@ -53,31 +60,18 @@ const Signup = () => {
     };
 
     const changeUsername = _username => {
-        if (!_username) setUsernameError(true);
-        else setUsernameError(false);
-
+        setUsernameError(!_username);
         setUsername(_username);
     };
 
     const changeEmail = _email => {
-        if (!_email) setEmailError(true);
-        else setEmailError(false);
-
+        setEmailError(!_email);
         setEmail(_email);
     };
 
     const changePassword = _password => {
-        if (!_password) setPasswordError(true);
-        else setPasswordError(false);
-
+        setPasswordError(!_password);
         setPassword(_password);
-    };
-
-    const changeConfirmPassword = _confirmPassword => {
-        if (!_confirmPassword) setConfirmPasswordError(true);
-        else setConfirmPasswordError(false);
-
-        setConfirmPassword(_confirmPassword);
     };
 
     return (
@@ -133,6 +127,8 @@ const Signup = () => {
                                 className={`form-control ${passwordError && "error"}`}
                                 value={password}
                                 onChange={e => changePassword(e.currentTarget.value)}
+                                onFocus={() => setPasswordFocus(true)}
+                                onBlur={() => setPasswordFocus(false)}
                                 type={showPassword ? "text" : "password"}
                                 name="txtPassword"
                                 id="txtPassword"
@@ -146,33 +142,9 @@ const Signup = () => {
                             />
                         </div>
                         <span className="error-text">{passwordError && "Password is required"}</span>
+                        {true && <PasswordStrength setValid={(valid) => setPasswordValidity(valid)} password={password} />}
                     </div>
 
-                    <div className="form-element">
-                        <label className="form-label" htmlFor="txtConfirmPassword">
-                            Confirm Password
-                        </label>
-                        <div className="form-icon-container">
-                            <input
-                                className={`form-control ${confirmPasswordError && "error"}`}
-                                value={confirmPassword}
-                                onChange={e => changeConfirmPassword(e.currentTarget.value)}
-                                type={showConfirmPassword ? "text" : "password"}
-                                name="txtConfirmPassword"
-                                id="txtConfirmPassword"
-                            />
-                            <img
-                                onClick={() => {
-                                    setShowConfirmPassword(!showConfirmPassword);
-                                }}
-                                src={eye}
-                                alt="show confirm password"
-                            />
-                        </div>
-                        <span className="error-text">
-                            {(confirmPasswordError && "Password confirmation is required") || (password !== confirmPassword && "Passwords don't match")}
-                        </span>
-                    </div>
 
                     <input className="btn" type="submit" value="Sign up" />
                 </form>
