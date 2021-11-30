@@ -7,6 +7,8 @@ import "./Form.scss";
 import graph from "../assets/graph-full-screen.svg";
 import back from "../assets/back-icon.svg";
 import eye from "../assets/eye.svg";
+import eyeCross from "../assets/eye-cross.svg";
+
 import PasswordStrength from "../components/PasswordStrength";
 
 const Signup = () => {
@@ -35,9 +37,9 @@ const Signup = () => {
         e.preventDefault();
 
         if (!username || !email || !password) {
-            if(!username) setUsernameError(true);
-            if(!email) setEmailError(true);
-            if(!password) setPasswordError(true);
+            if (!username) setUsernameError(true);
+            if (!email) setEmailError(true);
+            if (!password) setPasswordError(true);
             return;
         }
 
@@ -137,14 +139,13 @@ const Signup = () => {
                                 onClick={() => {
                                     setShowPassword(!showPassword);
                                 }}
-                                src={eye}
+                                src={showPassword ? eyeCross : eye}
                                 alt="show password"
                             />
                         </div>
                         <span className="error-text">{passwordError && "Password is required"}</span>
-                        {passwordFocus && <PasswordStrength setValid={(valid) => setPasswordValidity(valid)} password={password} />}
+                        {passwordFocus && <PasswordStrength setValid={valid => setPasswordValidity(valid)} password={password} />}
                     </div>
-
 
                     <input className="btn" type="submit" value="Sign up" />
                 </form>

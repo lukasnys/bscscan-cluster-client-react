@@ -8,6 +8,7 @@ import "./Form.scss";
 import graph from "../assets/graph-full-screen.svg";
 import back from "../assets/back-icon.svg";
 import eye from "../assets/eye.svg";
+import eyeCross from "../assets/eye-cross.svg";
 
 const Login = () => {
     const { currentUser, setCurrentUser, setAccessToken } = useContext(UserContext);
@@ -69,7 +70,9 @@ const Login = () => {
             <div className="content-container">
                 <form onSubmit={onSubmit}>
                     <div className="form-header">
-                        <NavLink to="/"><img src={back} alt="back" /></NavLink>
+                        <NavLink to="/">
+                            <img src={back} alt="back" />
+                        </NavLink>
                         <h1>Log in</h1>
                         <div></div>
                     </div>
@@ -94,15 +97,21 @@ const Login = () => {
                             Password
                         </label>
                         <div className="form-icon-container">
-                        <input
-                            className={`form-control ${passwordError && "error"}`}
-                            onChange={e => changePassword(e.currentTarget.value)}
-                            value={password}
-                            type={showPassword ? "text" : "password"}
-                            name="txtPassword"
-                            id="txtPassword"
-                        />
-                        <img onClick={() => {setShowPassword(!showPassword)}} src={eye} alt="show password" />
+                            <input
+                                className={`form-control ${passwordError && "error"}`}
+                                onChange={e => changePassword(e.currentTarget.value)}
+                                value={password}
+                                type={showPassword ? "text" : "password"}
+                                name="txtPassword"
+                                id="txtPassword"
+                            />
+                            <img
+                                onClick={() => {
+                                    setShowPassword(!showPassword);
+                                }}
+                                src={showPassword ? eyeCross : eye}
+                                alt="show password"
+                            />
                         </div>
                         <span className="error-text">{passwordError && "Password is required!"}</span>
                     </div>
