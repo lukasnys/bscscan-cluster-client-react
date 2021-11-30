@@ -22,12 +22,12 @@ const Signup = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [passwordFocus, setPasswordFocus] = useState(false);
     const [passwordValidity, setPasswordValidity] = useState(false);
-
+    
     // Errors
     const [error, setError] = useState("");
     const [usernameError, setUsernameError] = useState(false);
     const [emailError, setEmailError] = useState(false);
-    const [passwordError, setPasswordError] = useState(false);
+    const [passwordError, setPasswordError] = useState("");
 
     if (currentUser) {
         return <Navigate to="/app" />;
@@ -36,10 +36,11 @@ const Signup = () => {
     const onSubmit = async e => {
         e.preventDefault();
 
-        if (!username || !email || !password) {
-            if (!username) setUsernameError(true);
-            if (!email) setEmailError(true);
-            if (!password) setPasswordError(true);
+        if (!passwordValidity || !username || !email || !password) {
+            if (!passwordValidity) setPasswordError("Please check all password requirements.");
+            if (!username) setUsernameError("Username is required");
+            if (!email) setEmailError("Email is required");
+            if (!password) setPasswordError("Password is required");
             return;
         }
 
@@ -50,29 +51,34 @@ const Signup = () => {
             })
             .catch(err => {
                 if (!err || !err.response) {
-                    setError("Something wen't wrong, please try again later");
+                    setError("Something wen't wrong, please try again later.");
                     return;
                 }
 
                 if (err.response.status === 409) {
                     setError("This username or email is already associated with an account.");
+                    setUsernameError("Username has to be unique");
+                    setEmailError("Email has to be unique");
                     return;
                 }
             });
     };
 
     const changeUsername = _username => {
-        setUsernameError(!_username);
+        if(!_username) setUsernameError("Email is required");
+        else setUsernameError(false);
         setUsername(_username);
     };
 
     const changeEmail = _email => {
-        setEmailError(!_email);
+        if(!_email) setEmailError("Email is required");
+        else setEmailError(false);
         setEmail(_email);
     };
 
     const changePassword = _password => {
-        setPasswordError(!_password);
+        if(!_password) setPasswordError("Password is required");
+        else setPasswordError(false);
         setPassword(_password);
     };
 
@@ -87,9 +93,9 @@ const Signup = () => {
                     <div></div>
                 </div>
 
-                <form onSubmit={onSubmit}>
-                    {error && error}
+                {error && <span className="main-error error-text">{error}</span>}
 
+                <form onSubmit={onSubmit}>
                     <div className="form-element">
                         <label className="form-label" htmlFor="txtUsername">
                             Username
@@ -102,7 +108,7 @@ const Signup = () => {
                             name="txtUsername"
                             id="txtUsername"
                         />
-                        <span className="error-text">{usernameError && "Username is required"}</span>
+                        <span className="error-text">{usernameError && usernameError}</span>
                     </div>
 
                     <div className="form-element">
@@ -117,7 +123,7 @@ const Signup = () => {
                             name="txtEmail"
                             id="txtEmail"
                         />
-                        <span className="error-text">{emailError && "Email is required"}</span>
+                        <span className="error-text">{emailError && emailError}</span>
                     </div>
 
                     <div className="form-element">
@@ -143,7 +149,7 @@ const Signup = () => {
                                 alt="show password"
                             />
                         </div>
-                        <span className="error-text">{passwordError && "Password is required"}</span>
+                        <span className="error-text">{passwordError && passwordError}</span>
                         {passwordFocus && <PasswordStrength setValid={valid => setPasswordValidity(valid)} password={password} />}
                     </div>
 

@@ -77,6 +77,8 @@ const Login = () => {
                         <div></div>
                     </div>
 
+                    {error && <span className="main-error error-text">Incorrect username or password</span>}
+
                     <div className="form-element">
                         <label className="form-label" htmlFor="txtUsername">
                             Username
@@ -114,10 +116,7 @@ const Login = () => {
                             />
                         </div>
                         <span className="error-text">{passwordError && "Password is required!"}</span>
-                    </div>
-
-                    {error && "Incorrect username or password"}
-
+                    </div>                    
                     <input className="btn" type="submit" value="Log in" />
                 </form>
 
