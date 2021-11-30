@@ -16,6 +16,21 @@ const login = async (username, password) => {
     return res.data;
 };
 
+const resetPassword = async email => {
+    const res = await axios.post(
+        constants.FORGOT_PASSWORD_URL,
+        { email },
+        {
+            headers: {
+                "Content-Type": "application/json",
+            },
+            withCredentials: true,
+        }
+    );
+
+    return res;
+};
+
 const logout = async (setCurrentUser, setAccessToken) => {
     setCurrentUser(null);
     setAccessToken(null);
@@ -67,4 +82,4 @@ const refreshToken = async (setCurrentUser, setAccessToken) => {
         });
 };
 
-export { login, logout, signup, refreshToken };
+export { login, logout, resetPassword, signup, refreshToken };
