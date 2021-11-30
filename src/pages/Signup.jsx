@@ -142,7 +142,7 @@ const Signup = () => {
                             />
                         </div>
                         <span className="error-text">{passwordError && "Password is required"}</span>
-                        {true && <PasswordStrength setValid={(valid) => setPasswordValidity(valid)} password={password} />}
+                        {passwordFocus && <PasswordStrength setValid={(valid) => setPasswordValidity(valid)} password={password} />}
                     </div>
 
 
