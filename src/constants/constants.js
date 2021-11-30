@@ -4,6 +4,7 @@ export const LOGIN_URL = BASE_URL + ":5555/login";
 export const LOGOUT_URL = BASE_URL + ":5555/logout";
 export const SIGNUP_URL = BASE_URL + ":5555/register";
 export const REFRESH_URL = BASE_URL + ":5555/token";
+export const FORGOT_PASSWORD_URL = BASE_URL + ":5555/reset-password";
 
 // API
 export const HOLDERS_URL = BASE_URL + ":4444/holders/:contract";
