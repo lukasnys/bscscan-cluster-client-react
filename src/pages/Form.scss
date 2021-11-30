@@ -49,6 +49,10 @@
             font-weight: bold;
         }
 
+        h4 {
+            margin-bottom: 2rem;
+        }
+
         .form-icon-container {
             position: relative;
             img {
@@ -96,7 +100,7 @@
             display: unset;
             height: unset;
 
-            border-radius: 10%;
+            border-radius: 3rem;
             background: $primary-bg;
         }
 

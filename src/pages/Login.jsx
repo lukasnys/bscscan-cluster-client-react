@@ -123,6 +123,10 @@ const Login = () => {
                 <p>
                     Don't have an account? <NavLink to="/signup">Sign up</NavLink> instead
                 </p>
+
+                <p>
+                    <NavLink to="/reset-password">Forgot password?</NavLink>
+                </p>
             </div>
 
             <img className="graph" src={graph} alt="graph" />
