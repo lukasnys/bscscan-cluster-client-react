@@ -6,6 +6,7 @@ import { signup } from "../services/auth.service";
 import "./Form.scss";
 import graph from "../assets/graph-full-screen.svg";
 import back from "../assets/back-icon.svg";
+import eye from "../assets/eye.svg";
 
 const Signup = () => {
     const { currentUser, setCurrentUser, setAccessToken } = useContext(UserContext);
@@ -15,6 +16,9 @@ const Signup = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     // Errors
     const [usernameError, setUsernameError] = useState(false);
@@ -36,7 +40,7 @@ const Signup = () => {
                 setAccessToken(accesToken);
             })
             .catch(err => {
-                if(!err || !err.response) {
+                if (!err || !err.response) {
                     setError("Something wen't wrong, please try again later");
                     return;
                 }
@@ -45,7 +49,6 @@ const Signup = () => {
                     setError("This username or email is already associated with an account.");
                     return;
                 }
-
             });
     };
 
@@ -81,7 +84,9 @@ const Signup = () => {
         <div className="form-page gradient-background">
             <div className="content-container">
                 <div className="form-header">
-                    <NavLink to="/"><img src={back} alt="back" /></NavLink>
+                    <NavLink to="/">
+                        <img src={back} alt="back" />
+                    </NavLink>
                     <h1>Sign up</h1>
                     <div></div>
                 </div>
@@ -123,14 +128,23 @@ const Signup = () => {
                         <label className="form-label" htmlFor="txtPassword">
                             Password
                         </label>
-                        <input
-                            className={`form-control ${passwordError && "error"}`}
-                            value={password}
-                            onChange={e => changePassword(e.currentTarget.value)}
-                            type="password"
-                            name="txtPassword"
-                            id="txtPassword"
-                        />
+                        <div className="form-icon-container">
+                            <input
+                                className={`form-control ${passwordError && "error"}`}
+                                value={password}
+                                onChange={e => changePassword(e.currentTarget.value)}
+                                type={showPassword ? "text" : "password"}
+                                name="txtPassword"
+                                id="txtPassword"
+                            />
+                            <img
+                                onClick={() => {
+                                    setShowPassword(!showPassword);
+                                }}
+                                src={eye}
+                                alt="show password"
+                            />
+                        </div>
                         <span className="error-text">{passwordError && "Password is required"}</span>
                     </div>
 
@@ -138,14 +152,23 @@ const Signup = () => {
                         <label className="form-label" htmlFor="txtConfirmPassword">
                             Confirm Password
                         </label>
-                        <input
-                            className={`form-control ${confirmPasswordError && "error"}`}
-                            value={confirmPassword}
-                            onChange={e => changeConfirmPassword(e.currentTarget.value)}
-                            type="password"
-                            name="txtConfirmPassword"
-                            id="txtConfirmPassword"
-                        />
+                        <div className="form-icon-container">
+                            <input
+                                className={`form-control ${confirmPasswordError && "error"}`}
+                                value={confirmPassword}
+                                onChange={e => changeConfirmPassword(e.currentTarget.value)}
+                                type={showConfirmPassword ? "text" : "password"}
+                                name="txtConfirmPassword"
+                                id="txtConfirmPassword"
+                            />
+                            <img
+                                onClick={() => {
+                                    setShowConfirmPassword(!showConfirmPassword);
+                                }}
+                                src={eye}
+                                alt="show confirm password"
+                            />
+                        </div>
                         <span className="error-text">
                             {(confirmPasswordError && "Password confirmation is required") || (password !== confirmPassword && "Passwords don't match")}
                         </span>

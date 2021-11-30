@@ -7,6 +7,7 @@ import { UserContext } from "../context/user.context";
 import "./Form.scss";
 import graph from "../assets/graph-full-screen.svg";
 import back from "../assets/back-icon.svg";
+import eye from "../assets/eye.svg";
 
 const Login = () => {
     const { currentUser, setCurrentUser, setAccessToken } = useContext(UserContext);
@@ -14,6 +15,8 @@ const Login = () => {
     // Fields
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+
+    const [showPassword, setShowPassword] = useState(false);
 
     // Errors
     const [usernameError, setUsernameError] = useState(false);
@@ -90,14 +93,17 @@ const Login = () => {
                         <label className="form-label" htmlFor="txtPassword">
                             Password
                         </label>
+                        <div className="form-icon-container">
                         <input
                             className={`form-control ${passwordError && "error"}`}
                             onChange={e => changePassword(e.currentTarget.value)}
                             value={password}
-                            type="password"
+                            type={showPassword ? "text" : "password"}
                             name="txtPassword"
                             id="txtPassword"
                         />
+                        <img onClick={() => {setShowPassword(!showPassword)}} src={eye} alt="show password" />
+                        </div>
                         <span className="error-text">{passwordError && "Password is required!"}</span>
                     </div>
 

@@ -49,6 +49,18 @@
             font-weight: bold;
         }
 
+        .form-icon-container {
+            position: relative;
+            img {
+                cursor: pointer;
+                position: absolute;
+                margin: auto;
+                top: 0;
+                bottom: 0;
+                right: 1rem;
+            }
+        }
+
         .form-element {
             margin-bottom: 1rem;
         }
