@@ -24,7 +24,6 @@ const Main = () => {
     const [wallet, setWallet] = useState();
 
     const [graph, setGraph] = useState({});
-    const [filteredHolders, setFilteredHolders] = useState({});
 
     const [loading, setLoading] = useState(false);
     const [openTokenInformation, setOpenTokenInformation] = useState(false);
