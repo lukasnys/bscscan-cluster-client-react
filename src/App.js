@@ -9,6 +9,7 @@ import Main from "./pages/Main";
 import UserProvider from "./context/user.context";
 import PrivateRoute from "./pages/PrivateRoute";
 import Dashboard from "./pages/Dashboard";
+import ResetPassword from "./pages/ResetPassword";
 
 function App() {
     return (
@@ -18,6 +19,7 @@ function App() {
                     <Route path="/" element={<Home />} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/signup" element={<Signup />} />
+                    <Route path="/reset-password" element={<ResetPassword />} />
                     <Route path="/app" element={<PrivateRoute />}>
                         <Route path="/app" element={<Dashboard />} />
                         <Route path="/app/:contract" element={<Main />} />
