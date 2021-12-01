@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { MoralisProvider } from "react-moralis";
+import ReactModal from "react-modal";
 
 import Home from "./pages/Home";
 import Main from "./pages/Main";
@@ -8,6 +9,8 @@ import Dashboard from "./pages/Dashboard";
 import PrivateRoute from "./pages/PrivateRoute";
 
 function App() {
+    ReactModal.setAppElement("#root");
+
     return (
         <MoralisProvider
             serverUrl="https://oxzsukifdzgt.usemoralis.com:2053/server"

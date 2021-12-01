@@ -6,9 +6,6 @@ import ConnectModal from "../components/ConnectModal";
 
 import "./Home.scss";
 import graph from "../assets/graph.svg";
-import ReactModal from "react-modal";
-
-ReactModal.setAppElement("#root")
 
 const Home = () => {
     const navigate = useNavigate();

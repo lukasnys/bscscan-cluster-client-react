@@ -12,10 +12,10 @@ const ConnectModal = ({ isOpen, onSuccess, setIsOpen }) => {
             <ReactModal
                 onRequestClose={() => setIsOpen(false)}
                 overlayClassName="modal-overlay"
-                className="connect-modal-content"
+                className="modal-content connect-modal-content"
                 isOpen={isOpen}
             >
-                <h2>Connect your wallet</h2>
+                <h2 className="connect-modal-content__title">Connect your wallet</h2>
                 <div
                     className="btn"
                     onClick={() =>
@@ -42,7 +42,7 @@ const ConnectModal = ({ isOpen, onSuccess, setIsOpen }) => {
                 >
                     WalletConnect
                 </div>
-                <span onClick={() => setIsOpen(false)}> Close</span>
+                <span className="connect-modal-content__footer" onClick={() => setIsOpen(false)}> Close</span>
             </ReactModal>
         </div>
     );

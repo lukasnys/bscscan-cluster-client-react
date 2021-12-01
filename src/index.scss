@@ -34,16 +34,23 @@ html {
 
 .modal-overlay {
     position: fixed;
-    z-index: 9999;
     top: 0;
     bottom: 0;
     right: 0;
     left: 0;
+    z-index: 9999;
 
     background: $primary-bg-opacity;
 
     display: grid;
     place-items: center;
+}
+
+.modal-content {
+    background: $primary-bg;
+    color: white;
+    padding: $padding;
+    border-radius: $border-radius;
 }
 
 .form-label {
@@ -64,29 +71,18 @@ html {
 
 .btn {
     padding: 0.5rem 1rem;
-    display: block;
-    width: 100%;
+
     color: black;
     background-color: $primary;
     border: 1px solid transparent;
+
     font-family: "Montserrat";
     text-transform: uppercase;
     text-align: center;
     font-weight: bold;
     font-size: 1rem;
+
     cursor: pointer;
-}
-
-input.error {
-    border-color: $error;
-}
-
-.text-center {
-    text-align: center;
-}
-
-.error-text {
-    color: $error;
 }
 
 @keyframes slideInFromLeft {

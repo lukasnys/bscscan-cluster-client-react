@@ -15,9 +15,9 @@ const Token = ({ token, onClick, onDelete }) => {
 
     return (
         <div onClick={() => onClick(token)} className="token" key={token.token_address}>
-            <div className="token-header">
+            <div className="token__header">
                 <h3>{token.name}</h3>
-                {onDelete && <img src={close} alt="remove" onClick={deleteToken} />}
+                {onDelete && <img className="token__close" src={close} alt="remove" onClick={deleteToken} />}
             </div>
             <p>{token.symbol}</p>
             <p>Decimals: {token.decimals}</p>

@@ -63,8 +63,6 @@ const Main = () => {
     };
 
     useEffect(() => {
-        ReactModal.setAppElement("#root");
-
         if (!isAuthenticated) return;
 
         if (location.state) {
@@ -109,20 +107,36 @@ const Main = () => {
             {!!token && (
                 <ReactModal
                     onRequestClose={() => setOpenTokenInformation(false)}
-                    overlayClassName="main-token-modal-overlay"
+                    overlayClassName="modal-overlay"
                     className="main-token-modal-content"
                     isOpen={openTokenInformation}
                 >
                     <h1>{token.name}</h1>
                     <h2>{token.symbol}</h2>
-                    <h3>{token.decimals}</h3>
+                    <h3>Decimals: {token.decimals}</h3>
 
-                    <h4>Hidden holders</h4>
-                    {!!graph &&
-                        !!graph.holders &&
-                        graph.holders
-                            .filter(h => h.name || h.is_contract)
-                            .map(holder => <div>{holder.name || holder.holder_address}</div>)}
+                    {!!graph && !!graph.links && (
+                        <>
+                            <h4 className="subtitle">Number of links</h4>
+                            <h1 className="number">{graph.links.length}</h1>
+                        </>
+                    )}
+
+                    {!!graph && !!graph.holders && (
+                        <>
+                            <h4 class="subtitle">Hidden wallets</h4>
+                            {graph.holders
+                                .filter(h => h.name || h.is_contract)
+                                .map(holder => (
+                                    <a
+                                        href={`https://bscscan.com/token/0xaf96a19c2dd4a0f6b077d9481fcc8c9102faa141?a=${holder.holder_address}`}
+                                        key={holder.holder_address}
+                                    >
+                                        {holder.name || holder.holder_address}
+                                    </a>
+                                ))}
+                        </>
+                    )}
                 </ReactModal>
             )}
 
