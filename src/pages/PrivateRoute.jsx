@@ -3,7 +3,7 @@ import { useMoralis } from "react-moralis";
 import { Navigate, Outlet } from "react-router";
 
 const PrivateRoute = () => {
-    const {isAuthenticated, user} = useMoralis();
+    const {isAuthenticated} = useMoralis();
 
     const [loaded, setLoaded] = useState(false)
 
