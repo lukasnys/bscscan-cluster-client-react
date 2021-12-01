@@ -54,6 +54,11 @@ const Main = () => {
         return text.substring(0, n - offset) + "..." + text.substring(text.length - offset, text.length);
     };
 
+    const getDateString = _date => {
+        const date = new Date(_date);
+        return date.getFullYear() + "-" + (date.getMonth() + 1 % 12) + "-" + date.getDate();
+    }
+
     const selectCluster = (event, node, cluster) => {
         removeActiveClasses();
 
@@ -115,6 +120,9 @@ const Main = () => {
                     <h2>{token.symbol}</h2>
                     <h3>Decimals: {token.decimals}</h3>
 
+                    <h4 className="subtitle">Last updated</h4>
+                    <h2>{getDateString(token.date_added)}</h2>
+
                     {!!graph && !!graph.links && (
                         <>
                             <h4 className="subtitle">Number of links</h4>
@@ -124,7 +132,7 @@ const Main = () => {
 
                     {!!graph && !!graph.holders && (
                         <>
-                            <h4 class="subtitle">Hidden wallets</h4>
+                            <h4 className="subtitle">Hidden wallets</h4>
                             {graph.holders
                                 .filter(h => h.name || h.is_contract)
                                 .map(holder => (
@@ -132,7 +140,7 @@ const Main = () => {
                                         href={`https://bscscan.com/token/0xaf96a19c2dd4a0f6b077d9481fcc8c9102faa141?a=${holder.holder_address}`}
                                         key={holder.holder_address}
                                     >
-                                        {holder.name || holder.holder_address}
+                                        {holder.name || shortenText(holder.holder_address, 30)}
                                     </a>
                                 ))}
                         </>
