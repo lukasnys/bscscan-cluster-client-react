@@ -26,6 +26,10 @@
 
             border-radius: 10px;
 
+            &:hover {
+                background: $primary-bg-hover;
+            }
+
             span {
                 display: none;
                 font-weight: bold;

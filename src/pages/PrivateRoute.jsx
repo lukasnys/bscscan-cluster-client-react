@@ -18,6 +18,7 @@ const PrivateRoute = ({ subscriptionRequired }) => {
     }, [isAuthenticated]);
 
     if(!loaded) return <></>;
+    if(loaded && !user) return <Navigate to="/" />;
 
     if (subscriptionRequired) {
         const subType = user.get("subscriptionType");

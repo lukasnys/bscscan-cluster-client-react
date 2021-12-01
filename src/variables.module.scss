@@ -3,6 +3,8 @@ $error: #ff5959;
 
 $primary-bg: rgb(26, 26, 26);
 $primary-bg-opacity: rgba(26, 26, 26, 0.75);
+$primary-bg-hover: lighten($primary-bg, 10%);
+$primary-bg-opacity-hover: lighten($primary-bg-opacity, 10%);
 
 $border-radius: 3rem;
 $padding: 2rem;

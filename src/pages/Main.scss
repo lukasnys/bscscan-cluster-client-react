@@ -53,10 +53,15 @@
         }
 
         .container {
+            cursor: pointer;
             display: grid;
             place-items: center;
-            border-radius: 10px;
+            border-radius: 0.5rem;
             background: $primary-bg-opacity;
+
+            &:hover {
+                background: $primary-bg-opacity-hover;
+            }
         }
 
         img {
