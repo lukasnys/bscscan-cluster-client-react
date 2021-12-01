@@ -1,8 +1,7 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { NavLink, useLocation } from "react-router-dom";
 
-import { UserContext } from "../context/user.context";
 import drawGraph from "../helpers/graph";
 import { getGraph } from "../services/graph.service";
 import { removeRecent, addRecent } from "../services/localstorage.service";
@@ -14,9 +13,11 @@ import bscscan from "../assets/bscscan-logo.svg";
 import "./Main.scss";
 import ReactModal from "react-modal";
 import LoadingModal from "../components/LoadingModal";
+import { useMoralis } from "react-moralis";
 
 const Main = () => {
-    const { accessToken } = useContext(UserContext);
+    const {isAuthenticated} = useMoralis();
+
     const { contract } = useParams();
     const location = useLocation();
 
@@ -64,7 +65,7 @@ const Main = () => {
     useEffect(() => {
         ReactModal.setAppElement('#root')
 
-        if (!accessToken) return;
+        if (!isAuthenticated) return;
 
         if (location.state) {
             // Passed from dashboard
@@ -79,7 +80,9 @@ const Main = () => {
         }
 
         setLoading(true);
-        getGraph(contract, accessToken)
+
+        // TODO: switch to moralis
+        getGraph(contract)
             .then(data => {
                 setLoading(false);
                 
@@ -99,7 +102,7 @@ const Main = () => {
                 setLoading(false);
                 navigate("/app");
             });
-    }, [accessToken, contract, location.state]);
+    }, [isAuthenticated, contract, location.state]);
 
     return (
         <div className="main-page gradient-background-circle">

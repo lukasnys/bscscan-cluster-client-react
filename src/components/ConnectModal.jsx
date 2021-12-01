@@ -2,7 +2,9 @@ import React from "react";
 import ReactModal from "react-modal";
 import { useMoralis } from "react-moralis";
 
-const ConnectModal = ({ isOpen, onComplete, setIsOpen }) => {
+import "./ConnectModal.scss";
+
+const ConnectModal = ({ isOpen, onSuccess, setIsOpen }) => {
     const { authenticate } = useMoralis();
 
     return (
@@ -18,8 +20,8 @@ const ConnectModal = ({ isOpen, onComplete, setIsOpen }) => {
                     className="btn"
                     onClick={() =>
                         authenticate({
-                            onComplete: () => {
-                                onComplete();
+                            onSuccess: () => {
+                                onSuccess();
                             },
                         })
                     }
@@ -32,8 +34,8 @@ const ConnectModal = ({ isOpen, onComplete, setIsOpen }) => {
                         authenticate({
                             provider: "walletconnect",
                             chainId: 56,
-                            onComplete: () => {
-                                onComplete();
+                            onSuccess: () => {
+                                onSuccess();
                             },
                         })
                     }

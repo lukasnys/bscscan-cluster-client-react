@@ -1,18 +1,10 @@
-import React, { useContext, useEffect, useState } from "react";
+import React from "react";
+import { useMoralis } from "react-moralis";
 import { Navigate, Outlet } from "react-router";
-import { UserContext } from "../context/user.context";
 
-const PrivateRoute = ({ children }) => {
-    const { currentUser } = useContext(UserContext);
-    const [loaded, setLoaded] = useState(false);
-    const [redirect, setRedirect] = useState(false);
-
-    useEffect(() => {
-        if (loaded && !currentUser) setRedirect(true);
-        if (!loaded) setLoaded(true);
-    }, [currentUser]);
-
-    return (redirect ? <Navigate to="/login" /> : <Outlet/> );
+const PrivateRoute = () => {
+    const {isAuthenticated} = useMoralis();
+    return (!isAuthenticated ? <Navigate to="/" /> : <Outlet/> );
 };
 
 export default PrivateRoute;

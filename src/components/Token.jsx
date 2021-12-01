@@ -7,8 +7,6 @@ import close from "../assets/close.svg";
 const Token = ({ token, onClick, onDelete }) => {
 
     const deleteToken = (e) => {
-        console.log(e);
-
         e.preventDefault();
         e.stopPropagation();
 

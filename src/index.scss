@@ -32,6 +32,20 @@ html {
     background: radial-gradient(circle, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
 }
 
+.modal-overlay {
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+
+    background: $primary-bg-opacity;
+
+    display: grid;
+    place-items: center;
+}
+
 .form-label {
     display: inline-block;
     margin-bottom: 0.5rem;
@@ -52,10 +66,12 @@ html {
     padding: 0.5rem 1rem;
     display: block;
     width: 100%;
+    color: black;
     background-color: $primary;
     border: 1px solid transparent;
     font-family: "Montserrat";
     text-transform: uppercase;
+    text-align: center;
     font-weight: bold;
     font-size: 1rem;
     cursor: pointer;

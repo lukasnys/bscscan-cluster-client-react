@@ -1,19 +1,19 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, NavLink } from "react-router-dom";
+import { useMoralis } from "react-moralis";
+
+import { getGraph } from "../services/graph.service";
+import { getRecents, addRecent, removeRecent, getFavorites, removeFavorite } from "../services/localstorage.service";
+
+import Tokens from "../components/Tokens";
+import LoadingModal from "../components/LoadingModal";
 
 import "./Dashboard.scss";
 import logoutIcon from '../assets/logout.svg'
 import backIcon from '../assets/back-icon.svg'
 
-import { getGraph } from "../services/graph.service";
-import { logout } from '../services/auth.service';
-import { getRecents, addRecent, removeRecent, getFavorites, removeFavorite } from "../services/localstorage.service";
-import { UserContext } from "../context/user.context";
-import Tokens from "../components/Tokens";
-import LoadingModal from "../components/LoadingModal";
-
 const Dashboard = () => {
-    const { accessToken, setCurrentUser, setAccessToken } = useContext(UserContext);
+    const { logout } = useMoralis()
 
     const [loading, setLoading] = useState(false);
     const [contract, setContract] = useState("");
@@ -29,10 +29,11 @@ const Dashboard = () => {
         setFavorites(getFavorites());
     }, []);
 
-    const getGraphNavigate = (contract, accessToken) => {
+    const getGraphNavigate = (contract) => {
         setLoading(true);
 
-        getGraph(contract, accessToken)
+        // TODO: change with moralis
+        getGraph(contract)
             .then(data => {
                 setLoading(false);
 
@@ -61,11 +62,11 @@ const Dashboard = () => {
 
     const logoutCurrentUser = async () => {
         navigate('/');
-        await logout(setCurrentUser, setAccessToken);
+        logout();
     }
 
     const selectToken = token => {
-        getGraphNavigate(token.token_address, accessToken);
+        getGraphNavigate(token.token_address);
     };
 
     const deleteRecent = token => {
@@ -86,7 +87,7 @@ const Dashboard = () => {
             return;
         }
 
-        getGraphNavigate(contract, accessToken);
+        getGraphNavigate(contract);
     };
 
     const changeContract = contract => {

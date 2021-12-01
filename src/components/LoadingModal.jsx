@@ -5,10 +5,6 @@ import spinner from '../assets/spinner.svg'
 import './LoadingModal.scss'
 
 const LoadingModal = ({isOpen}) => {
-    useEffect(() => {
-        ReactModal.setAppElement('#root');
-    }, [])
-
     return (
         <div>
             <ReactModal overlayClassName="loading-modal-overlay" className="loading-modal-content" isOpen={isOpen}>
