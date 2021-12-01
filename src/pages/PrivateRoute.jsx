@@ -2,16 +2,35 @@ import React, { useEffect, useState } from "react";
 import { useMoralis } from "react-moralis";
 import { Navigate, Outlet } from "react-router";
 
-const PrivateRoute = () => {
-    const {isAuthenticated} = useMoralis();
+const PrivateRoute = ({ subscriptionRequired }) => {
+    const { isAuthenticated, user } = useMoralis();
 
-    const [loaded, setLoaded] = useState(false)
+    const [loaded, setLoaded] = useState(false);
+
+    const isAfterToday = _date => {
+        const date = new Date(_date);
+        const today = new Date();
+        return today < date;
+    };
 
     useEffect(() => {
         setLoaded(true);
-    }, [isAuthenticated])
+    }, [isAuthenticated]);
 
-    return (isAuthenticated ? <Outlet/> : (loaded && <Navigate to="/" />) );
+    if(!loaded) return <></>;
+
+    if (subscriptionRequired) {
+        const subType = user.get("subscriptionType");
+        const subDate = user.get("subscriptionDate");
+
+        if (subType === 0 || !subDate || !isAfterToday(subDate)) return <Navigate to="/" />;
+        else return <Outlet />;
+
+    } else return isAuthenticated ? <Outlet /> : loaded && <Navigate to="/" />;
 };
+
+PrivateRoute.defaultProps = {
+    subscriptionRequired: true
+}
 
 export default PrivateRoute;

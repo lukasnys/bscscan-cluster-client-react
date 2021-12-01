@@ -13,7 +13,7 @@ import logoutIcon from '../assets/logout.svg'
 import backIcon from '../assets/back-icon.svg'
 
 const Dashboard = () => {
-    const { logout } = useMoralis()
+    const { logout, user } = useMoralis();
 
     const [loading, setLoading] = useState(false);
     const [contract, setContract] = useState("");
@@ -32,8 +32,7 @@ const Dashboard = () => {
     const getGraphNavigate = (contract) => {
         setLoading(true);
 
-        // TODO: change with moralis
-        getGraph(contract)
+        getGraph(contract, user.get("sessionToken"))
             .then(data => {
                 setLoading(false);
 
@@ -59,16 +58,7 @@ const Dashboard = () => {
                 }
             });
     };
-
-    const logoutCurrentUser = async () => {
-        navigate('/');
-        logout();
-    }
-
-    const selectToken = token => {
-        getGraphNavigate(token.token_address);
-    };
-
+    
     const deleteRecent = token => {
         removeRecent(token);
         setRecents(getRecents());
@@ -102,7 +92,7 @@ const Dashboard = () => {
             <div className="header">
                 <NavLink to="/" className="header-btn"><img src={backIcon} alt="logout" /><span>Back</span></NavLink>
                 <h1>Dashboard</h1>
-                <div onClick={() => {logoutCurrentUser()}} className="header-btn"><span>Logout</span><img src={logoutIcon} alt="logout" /></div>
+                <div onClick={() => {logout()}} className="header-btn"><span>Logout</span><img src={logoutIcon} alt="logout" /></div>
             </div>
 
             <div className="section">
@@ -142,7 +132,7 @@ const Dashboard = () => {
                 <div className="section">
                     <h2>Favorites</h2>
 
-                    <Tokens tokens={favorites} onClick={token => selectToken(token)} onDelete={token => deleteFavorite(token)} />
+                    <Tokens tokens={favorites} onClick={token => getGraphNavigate(token.token_address)} onDelete={token => deleteFavorite(token)} />
                 </div>
             )}
 
@@ -152,7 +142,7 @@ const Dashboard = () => {
                 <Tokens
                     nothingText="Nothing to see here, visit a token to get started!"
                     tokens={recents}
-                    onClick={token => selectToken(token)}
+                    onClick={token => getGraphNavigate(token.token_address)}
                     onDelete={token => deleteRecent(token)}
                 />
             </div>

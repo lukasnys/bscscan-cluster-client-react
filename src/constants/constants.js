@@ -1,5 +1,6 @@
 // AUTH API
-const BASE_URL = "https://bscscan-cluster.xyz";
+// const BASE_URL = "https://bscscan-cluster.xyz";
+const BASE_URL = "http://localhost";
 export const LOGIN_URL = BASE_URL + ":5555/login";
 export const LOGOUT_URL = BASE_URL + ":5555/logout";
 export const SIGNUP_URL = BASE_URL + ":5555/register";

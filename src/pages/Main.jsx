@@ -16,7 +16,7 @@ import LoadingModal from "../components/LoadingModal";
 import { useMoralis } from "react-moralis";
 
 const Main = () => {
-    const {isAuthenticated} = useMoralis();
+    const { isAuthenticated, user } = useMoralis();
 
     const { contract } = useParams();
     const location = useLocation();
@@ -63,7 +63,7 @@ const Main = () => {
     };
 
     useEffect(() => {
-        ReactModal.setAppElement('#root')
+        ReactModal.setAppElement("#root");
 
         if (!isAuthenticated) return;
 
@@ -72,7 +72,7 @@ const Main = () => {
             const { token, holders, links } = location.state;
 
             setTokenHelper(token);
-            setGraph({holders, links});
+            setGraph({ holders, links });
 
             const realHolders = holders.filter(h => !h.is_contract && !h.name);
             drawGraph({ holders: realHolders, links }, selectCluster);
@@ -81,20 +81,18 @@ const Main = () => {
 
         setLoading(true);
 
-        // TODO: switch to moralis
-        getGraph(contract)
+        getGraph(contract, user.get("sessionToken"))
             .then(data => {
                 setLoading(false);
-                
+
                 // Someone else is scraping that token
                 if (!data) return;
 
                 const { token, holders, links } = data;
 
-                
                 setTokenHelper(token);
-                setGraph({holders, links});
-                
+                setGraph({ holders, links });
+
                 const realHolders = holders.filter(h => !h.is_contract && !h.name);
                 drawGraph({ holders: realHolders, links }, selectCluster);
             })
@@ -106,18 +104,27 @@ const Main = () => {
 
     return (
         <div className="main-page gradient-background-circle">
-            <LoadingModal isOpen={loading}/>
-            
-            {!!token && <ReactModal onRequestClose={() => setOpenTokenInformation(false)} overlayClassName="main-token-modal-overlay" className="main-token-modal-content" isOpen={openTokenInformation}>
-                <h1>{token.name}</h1>
-                <h2>{token.symbol}</h2>
-                <h3>{token.decimals}</h3>
+            <LoadingModal isOpen={loading} />
 
-                <h4>Hidden holders</h4>
-                {!!graph && !!graph.holders && graph.holders.filter(h => h.name || h.is_contract).map(holder => <div>
-                    {holder.name || holder.holder_address}
-                </div>)}
-            </ReactModal>}
+            {!!token && (
+                <ReactModal
+                    onRequestClose={() => setOpenTokenInformation(false)}
+                    overlayClassName="main-token-modal-overlay"
+                    className="main-token-modal-content"
+                    isOpen={openTokenInformation}
+                >
+                    <h1>{token.name}</h1>
+                    <h2>{token.symbol}</h2>
+                    <h3>{token.decimals}</h3>
+
+                    <h4>Hidden holders</h4>
+                    {!!graph &&
+                        !!graph.holders &&
+                        graph.holders
+                            .filter(h => h.name || h.is_contract)
+                            .map(holder => <div>{holder.name || holder.holder_address}</div>)}
+                </ReactModal>
+            )}
 
             {token && (
                 <div className="token-container">
@@ -125,7 +132,12 @@ const Main = () => {
                         <NavLink to=".." className="container icon-container">
                             <img src={back} alt="Back" />
                         </NavLink>
-                        <div onClick={() => {setOpenTokenInformation(true)}} className="container text-container">
+                        <div
+                            onClick={() => {
+                                setOpenTokenInformation(true);
+                            }}
+                            className="container text-container"
+                        >
                             <h2>{token.name}</h2>
                         </div>
 
@@ -145,11 +157,17 @@ const Main = () => {
                                 <h2>Selected wallet</h2>
                                 <img src={close} alt="Close" onClick={deselectCluster} />
                             </div>
-                            <a target="_blank" rel="noopener noreferrer" href={`https://bscscan.com/token/${token.token_address}?a=${wallet.holder_address}`}>
+                            <a
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                href={`https://bscscan.com/token/${token.token_address}?a=${wallet.holder_address}`}
+                            >
                                 {shortenText(wallet.holder_address, 20)}
                             </a>
                             <p>Percentage: {wallet.percentage.toFixed(2)}%</p>
-                            {wallet.cluster_percentage && <p>Cluster percentage: {wallet.cluster_percentage.toFixed(2)}%</p>}
+                            {wallet.cluster_percentage && (
+                                <p>Cluster percentage: {wallet.cluster_percentage.toFixed(2)}%</p>
+                            )}
                         </div>
                     )}
                 </div>

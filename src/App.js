@@ -16,6 +16,9 @@ function App() {
             <Router>
                 <Routes>
                     <Route path="/" element={<Home />} />
+                    <Route path="/plans" element={<PrivateRoute subscriptionRequired={false} />}>
+                        <Route path="/plans" element={<></>} />
+                    </Route>
                     <Route path="/app" element={<PrivateRoute />}>
                         <Route path="/app" element={<Dashboard />} />
                         <Route path="/app/:contract" element={<Main />} />
