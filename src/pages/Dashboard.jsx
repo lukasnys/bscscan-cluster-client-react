@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, NavLink } from "react-router-dom";
-import { useMoralis } from "react-moralis";
+import { useERC20Balances, useMoralis } from "react-moralis";
 
 import { getGraph } from "../services/graph.service";
 import { getRecents, addRecent, removeRecent, getFavorites, removeFavorite } from "../services/localstorage.service";
@@ -14,6 +14,7 @@ import backIcon from '../assets/back-icon.svg'
 
 const Dashboard = () => {
     const { logout, user } = useMoralis();
+    const { balances, isLoading, error } = useERC20Balances({chain: "bsc"});
 
     const [loading, setLoading] = useState(false);
     const [contract, setContract] = useState("");
@@ -125,6 +126,14 @@ const Dashboard = () => {
                     <h2>Featured</h2>
 
                     <Tokens tokens={[]} onClick={() => {}} />
+                </div>
+            )}
+
+            {!!balances && !!balances.length && (
+                <div className="section">
+                    <h2>Your tokens</h2>
+                    
+
                 </div>
             )}
 

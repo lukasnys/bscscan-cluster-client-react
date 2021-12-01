@@ -1,17 +1,10 @@
 @import "../variables.module.scss";
 
 .main-token-modal-content {
-    color: white;
-    padding: 2rem;
     text-align: center;
-    background: $primary-bg;
 
-    h1 {
+    .token-title {
         color: $primary;
-    }
-
-    .number {
-        color: white;
     }
 
     h3 {

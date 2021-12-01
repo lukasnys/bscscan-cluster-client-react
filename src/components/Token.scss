@@ -6,6 +6,10 @@
     padding: $padding;
     border-radius: 1rem;
 
+    &:hover {
+        background-color: $primary-bg-hover;
+    }
+
     &__header {
         display: flex;
         justify-content: space-between;

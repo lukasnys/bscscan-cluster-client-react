@@ -113,10 +113,10 @@ const Main = () => {
                 <ReactModal
                     onRequestClose={() => setOpenTokenInformation(false)}
                     overlayClassName="modal-overlay"
-                    className="main-token-modal-content"
+                    className="modal-content main-token-modal-content"
                     isOpen={openTokenInformation}
                 >
-                    <h1>{token.name}</h1>
+                    <h1 className="token-title">{token.name}</h1>
                     <h2>{token.symbol}</h2>
                     <h3>Decimals: {token.decimals}</h3>
 
@@ -126,7 +126,7 @@ const Main = () => {
                     {!!graph && !!graph.links && (
                         <>
                             <h4 className="subtitle">Number of links</h4>
-                            <h1 className="number">{graph.links.length}</h1>
+                            <h1>{graph.links.length}</h1>
                         </>
                     )}
 
