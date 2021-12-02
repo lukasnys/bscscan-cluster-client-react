@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useMoralis } from "react-moralis";
 
 import ConnectModal from "../components/ConnectModal";
+
+import Pricing from "./Pricing";    
 
 import "./Home.scss";
 import graph from "../assets/graph.svg";
@@ -13,16 +15,12 @@ const Home = () => {
 
     const [openConnect, setOpenConnect] = useState(false);
 
-    const onCompleteConnect = () => {
-        navigate("/app");
-    };
-
     return (
         <>
             <ConnectModal
                 isOpen={openConnect}
                 setIsOpen={open => setOpenConnect(open)}
-                onSuccess={() => onCompleteConnect()}
+                onSuccess={() => {setOpenConnect(false)}}
             />
 
             <div className="home-page gradient-background">
@@ -65,6 +63,8 @@ const Home = () => {
 
                 <img className="graph" src={graph} alt="graph" />
             </div>
+
+            <Pricing />
         </>
     );
 };
