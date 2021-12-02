@@ -6,6 +6,7 @@ import ReactModal from "react-modal";
 import Home from "./pages/Home";
 import Main from "./pages/Main";
 import Dashboard from "./pages/Dashboard";
+import Pricing from "./pages/Pricing";
 import PrivateRoute from "./pages/PrivateRoute";
 
 function App() {
@@ -19,8 +20,8 @@ function App() {
             <Router>
                 <Routes>
                     <Route path="/" element={<Home />} />
-                    <Route path="/plans" element={<PrivateRoute subscriptionRequired={false} />}>
-                        <Route path="/plans" element={<></>} />
+                    <Route path="/pricing" element={<PrivateRoute subscriptionRequired={false} />}>
+                        <Route path="/pricing" element={<Pricing />} />
                     </Route>
                     <Route path="/app" element={<PrivateRoute />}>
                         <Route path="/app" element={<Dashboard />} />
