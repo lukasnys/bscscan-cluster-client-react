@@ -1,15 +1,14 @@
 import "./Home.scss";
 
-import { NavLink, useNavigate } from "react-router-dom";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import ConnectModal from "../components/ConnectModal";
+import { NavLink } from "react-router-dom";
 import Pricing from "./Pricing";
 import graph from "../assets/graph.svg";
 import { useMoralis } from "react-moralis";
 
 const Home = () => {
-    const navigate = useNavigate();
     const { logout, isAuthenticated } = useMoralis();
 
     const [openConnect, setOpenConnect] = useState(false);
