@@ -16,18 +16,17 @@ import { useNavigate } from "react-router-dom";
 const Pricing = () => {
     const { isAuthenticated, user } = useMoralis();
     const alert = useAlert();
-
     const navigate = useNavigate();
 
     const [isMonthly, setIsMonthly] = useState(true);
     const [openConnect, setOpenConnect] = useState(false);
+    const [openTransaction, setOpenTransaction] = useState(false);
 
     const [subscription, setSubscription] = useState();
 
-    const [openTransaction, setOpenTransaction] = useState(false);
-    const [transactionDetails, setTransactionDetails] = useState({ type: "monthly", plan: "standard", price: 0.01 });
-
     const [loading, setLoading] = useState(false);
+
+    let transactionDetails = { type: "monthly", plan: "standard", price: 0.01 };
 
     const { fetch } = useWeb3Transfer({
         type: "native",
@@ -35,6 +34,7 @@ const Pricing = () => {
         receiver: "0xF34E8aCAcc7dC65989E01DD917359Bd45AAc3B88",
     });
 
+    console.log("effect");
     useEffect(() => {
         Moralis.enableWeb3().catch(err => {});
         if (!user) return;
@@ -117,13 +117,14 @@ const Pricing = () => {
         if (!isAuthenticated) return setOpenConnect(true);
 
         await fetchSubscription();
-        if(isSubscriptionValid()) return;
+        if (isSubscriptionValid()) return;
 
-        setTransactionDetails({
+        transactionDetails = {
             type: isMonthly ? "monthly" : "yearly",
             plan: "standard",
             price: isMonthly ? 0.01 : 0.1,
-        });
+        };
+
         setOpenTransaction(true);
     };
 
@@ -131,9 +132,9 @@ const Pricing = () => {
         if (!isAuthenticated) return setOpenConnect(true);
 
         await fetchSubscription();
-        if(isSubscriptionValid()) return;
+        if (isSubscriptionValid()) return;
 
-        setTransactionDetails({ type: isMonthly ? "monthly" : "yearly", plan: "pro", price: isMonthly ? 0.02 : 0.2 });
+        transactionDetails = { type: isMonthly ? "monthly" : "yearly", plan: "pro", price: isMonthly ? 0.02 : 0.2 };
         setOpenTransaction(true);
     };
 

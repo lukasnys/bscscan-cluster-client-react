@@ -82,6 +82,7 @@ const Main = () => {
     };
 
     const getGraphAndSetData = (force = false) => {
+        setLoading(true);
         getGraph(contract, user.get("sessionToken"), force)
             .then(data => {
                 setLoading(false);
@@ -115,16 +116,12 @@ const Main = () => {
         if (location.state) {
             // Passed from dashboard
             const { token, holders, links } = location.state;
-
             drawGraphAndSetData(token, holders, links);
-
             return;
         }
 
-        setLoading(true);
-
         getGraphAndSetData();
-    }, [isAuthenticated, contract, location.state]);
+    }, [isAuthenticated, location.state]);
 
     return (
         <div className="main-page gradient-background-circle">

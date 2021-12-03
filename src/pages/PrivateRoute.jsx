@@ -18,27 +18,27 @@ const PrivateRoute = ({ subscriptionRequired }) => {
         return today < date;
     };
 
-    const fetchSubscription = async () => {
-        await user.fetch();
-        const query = new Moralis.Query("Subscription");
-        query.equalTo("user", user);
-        const data = await query.find();
-
-        if (data.length !== 1) return setLoadingSub(false);
-        
-        setSubscription(data[0]);
-        
-        setLoadingSub(false);
-    }
-
     useEffect(() => {
+        const fetchSubscription = async () => {
+            await user.fetch();
+            const query = new Moralis.Query("Subscription");
+            query.equalTo("user", user);
+            const data = await query.find();
+    
+            if (data.length !== 1) return setLoadingSub(false);
+            
+            setSubscription(data[0]);
+            
+            setLoadingSub(false);
+        }
+
         setLoaded(true);
 
         if(!user) return;
 
         if(subscriptionRequired) fetchSubscription();
         
-    }, [isAuthenticated]);
+    }, [isAuthenticated, user, subscriptionRequired]);
 
     if(!loaded || loadingSub) return <></>;
     if(loaded && !user) return <Navigate to="/" />;
