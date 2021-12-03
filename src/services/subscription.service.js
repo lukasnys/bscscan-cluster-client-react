@@ -1,8 +1,8 @@
 import axios from "axios";
-import { TRIAL_URL } from "../constants/constants";
+import { SUBSCRIPTION_URL, TRIAL_URL } from "../constants/constants";
 
-export const activateTrial = async sessionId => {
-    const res = await axios.post(
+export const activateTrial = sessionId => {
+    return axios.post(
         TRIAL_URL,
         {},
         {
@@ -11,6 +11,20 @@ export const activateTrial = async sessionId => {
             },
         }
     );
+};
 
-    return res.data;
+export const activateSubscription = (sessionId, type, plan, transaction) => {
+    return axios.post(
+        SUBSCRIPTION_URL,
+        {
+            type,
+            plan,
+            transaction,
+        },
+        {
+            headers: {
+                Session: sessionId,
+            },
+        }
+    );
 };

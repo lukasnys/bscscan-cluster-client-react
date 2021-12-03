@@ -5,6 +5,7 @@ const BASE_URL = "http://localhost";
 export const HOLDERS_URL = BASE_URL + ":4444/holders/:contract";
 export const GRAPH_URL = BASE_URL + ":4444/holders/graph/:contract";
 export const TRIAL_URL = BASE_URL + ":4444/subscription/trial";
+export const SUBSCRIPTION_URL = BASE_URL + ":4444/subscription";
 
 export const ACCESS_TOKEN_MS = 10 * 60 * 1000;
 
