@@ -15,7 +15,8 @@ import { useAlert } from "react-alert";
 const Dashboard = () => {
     const { logout, user } = useMoralis();
     const alert = useAlert();
-    const { balances, isLoading, error } = useERC20Balances({chain: "bsc"});
+
+    const { fetchERC20Balances, data } = useERC20Balances();
 
     const [loading, setLoading] = useState(false);
     const [contract, setContract] = useState("");
@@ -27,6 +28,10 @@ const Dashboard = () => {
     useEffect(() => {
         setRecents(getRecents());
     }, []);
+
+    useEffect(() => {
+        if(user) fetchERC20Balances();
+    }, [user]);
 
     const getGraphNavigate = (contract) => {
         setLoading(true);
@@ -101,11 +106,11 @@ const Dashboard = () => {
                 </form>
             </div>
 
-            {!!balances && !!balances.length && (
+            {!!data && !!data.length && (
                 <div className="section">
                     <h2>Your tokens</h2>
                     
-
+                    <Tokens tokens={data} onClick={token => getGraphNavigate(token.token_address)} />
                 </div>
             )}
 
