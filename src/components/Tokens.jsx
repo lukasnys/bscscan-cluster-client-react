@@ -1,7 +1,7 @@
+import './Tokens.scss';
+
 import React from "react";
 import Token from "./Token";
-
-import './Tokens.scss';
 
 const Tokens = ({ nothingText, tokens, onClick, onDelete }) => {
     return (

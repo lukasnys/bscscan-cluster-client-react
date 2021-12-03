@@ -1,8 +1,8 @@
+import './LoadingModal.scss'
+
 import React from 'react'
 import ReactModal from 'react-modal'
-
 import spinner from '../assets/spinner.svg'
-import './LoadingModal.scss'
 
 const LoadingModal = ({isOpen, title, subtitle }) => {
     return (

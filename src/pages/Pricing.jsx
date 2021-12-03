@@ -1,19 +1,21 @@
+import "./Pricing.scss";
+
 import React, { useEffect, useState } from "react";
-import Moralis from "moralis";
+import { activateSubscription, activateTrial } from "../services/subscription.service";
 import { useMoralis, useWeb3Transfer } from "react-moralis";
-import {useNavigate} from 'react-router-dom';
-import ReactModal from "react-modal";
 
 import ConnectModal from "../components/ConnectModal";
 import LoadingModal from "../components/LoadingModal";
-
-import "./Pricing.scss";
-import graph from "../assets/graph-full-screen.svg";
-import { activateTrial, activateSubscription } from "../services/subscription.service";
+import Moralis from "moralis";
 import Plan from "../components/Plan";
+import ReactModal from "react-modal";
+import graph from "../assets/graph-full-screen.svg";
+import { useAlert } from "react-alert";
+import {useNavigate} from 'react-router-dom';
 
 const Pricing = () => {
     const { isAuthenticated, user } = useMoralis();
+    const alert = useAlert();
 
     const navigate = useNavigate();
 
@@ -54,7 +56,7 @@ const Pricing = () => {
         setOpenTransaction(false);
 
         await fetch({ onError: err => {
-            // TODO show message; something wen't wrong
+            alert.error("Something wen't wrong, if your selected plan didn't get activated please contact us directly.")
             setLoading(false);
         }, onSuccess: res => {
             activateSubscription(user.get("sessionToken"), transactionDetails.type, transactionDetails.plan, res.transactionHash).then(async () => {
@@ -72,10 +74,11 @@ const Pricing = () => {
         if (user.get("usedTrial")) return;
 
         try {
-            const res = await activateTrial(user.get("sessionToken"));
-            console.log(res);
+            await activateTrial(user.get("sessionToken"));
+            await user.fetch();
+            navigate('/app');
         } catch (err) {
-            console.error(err);
+            alert.error("Something wen't wrong, please try again later.");
         }
     };
 

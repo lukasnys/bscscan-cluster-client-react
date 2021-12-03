@@ -1,8 +1,8 @@
+import "./ConnectModal.scss";
+
 import React from "react";
 import ReactModal from "react-modal";
 import { useMoralis } from "react-moralis";
-
-import "./ConnectModal.scss";
 
 const ConnectModal = ({ isOpen, onSuccess, setIsOpen }) => {
     const { authenticate } = useMoralis();

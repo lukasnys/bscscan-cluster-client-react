@@ -1,22 +1,24 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router";
-import { NavLink, useLocation } from "react-router-dom";
+import "./Main.scss";
 
+import { NavLink, useLocation } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { addRecent, removeRecent } from "../services/localstorage.service";
+import { useNavigate, useParams } from "react-router";
+
+import LoadingModal from "../components/LoadingModal";
+import ReactModal from "react-modal";
+import back from "../assets/back-icon.svg";
+import bscscan from "../assets/bscscan-logo.svg";
+import close from "../assets/close.svg";
 import drawGraph from "../helpers/graph";
 import { getGraph } from "../services/graph.service";
-import { removeRecent, addRecent } from "../services/localstorage.service";
-
-import back from "../assets/back-icon.svg";
-import close from "../assets/close.svg";
-import bscscan from "../assets/bscscan-logo.svg";
-
-import "./Main.scss";
-import ReactModal from "react-modal";
-import LoadingModal from "../components/LoadingModal";
+import refresh from "../assets/refresh.svg";
+import { useAlert } from "react-alert";
 import { useMoralis } from "react-moralis";
 
 const Main = () => {
     const { isAuthenticated, user } = useMoralis();
+    const alert = useAlert();
 
     const { contract } = useParams();
     const location = useLocation();
@@ -56,8 +58,8 @@ const Main = () => {
 
     const getDateString = _date => {
         const date = new Date(_date);
-        return date.getFullYear() + "-" + (date.getMonth() + 1 % 12) + "-" + date.getDate();
-    }
+        return date.getFullYear() + "-" + (date.getMonth() + (1 % 12)) + "-" + date.getDate();
+    };
 
     const selectCluster = (event, node, cluster) => {
         removeActiveClasses();
@@ -67,6 +69,42 @@ const Main = () => {
         setWallet(node);
     };
 
+    const forceRefresh = async () => {
+        await user.fetch();
+        if (user.get("subscriptionType") !== 3) return alert.info("This is a PRO feature");
+
+        setLoading(true);
+        getGraphAndSetData(true);
+    };
+
+    const getGraphAndSetData = (force = false) => {
+        getGraph(contract, user.get("sessionToken"), force)
+            .then(data => {
+                setLoading(false);
+
+                // Someone else is scraping that token
+                if (!data) return alert.error("Something wen't wrong, please try again later!");
+
+                if (force) document.querySelector("#dataViz").innerHTML = "";
+
+                const { token, holders, links } = data;
+
+                drawGraphAndSetData(token, holders, links);
+            })
+            .catch(err => {
+                setLoading(false);
+                navigate("/app");
+            });
+    };
+
+    const drawGraphAndSetData = (token, holders, links) => {
+        setTokenHelper(token);
+        setGraph({ holders, links });
+
+        const realHolders = holders.filter(h => !h.is_contract && !h.name);
+        drawGraph({ holders: realHolders, links }, selectCluster);
+    };
+
     useEffect(() => {
         if (!isAuthenticated) return;
 
@@ -74,35 +112,14 @@ const Main = () => {
             // Passed from dashboard
             const { token, holders, links } = location.state;
 
-            setTokenHelper(token);
-            setGraph({ holders, links });
+            drawGraphAndSetData(token, holders, links);
 
-            const realHolders = holders.filter(h => !h.is_contract && !h.name);
-            drawGraph({ holders: realHolders, links }, selectCluster);
             return;
         }
 
         setLoading(true);
 
-        getGraph(contract, user.get("sessionToken"))
-            .then(data => {
-                setLoading(false);
-
-                // Someone else is scraping that token
-                if (!data) return;
-
-                const { token, holders, links } = data;
-
-                setTokenHelper(token);
-                setGraph({ holders, links });
-
-                const realHolders = holders.filter(h => !h.is_contract && !h.name);
-                drawGraph({ holders: realHolders, links }, selectCluster);
-            })
-            .catch(err => {
-                setLoading(false);
-                navigate("/app");
-            });
+        getGraphAndSetData();
     }, [isAuthenticated, contract, location.state]);
 
     return (
@@ -171,6 +188,10 @@ const Main = () => {
                         >
                             <img src={bscscan} alt="bscscan-logo" />
                         </a>
+
+                        <span onClick={() => forceRefresh()} className="container icon-container">
+                            <img src={refresh} alt="Force refresh" />
+                        </span>
                     </div>
 
                     {wallet && (

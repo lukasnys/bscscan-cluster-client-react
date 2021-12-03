@@ -1,7 +1,7 @@
-import React from "react";
-import PropTypes from "prop-types";
-
 import "./Token.scss";
+
+import PropTypes from "prop-types";
+import React from "react";
 import close from "../assets/close.svg";
 
 const Token = ({ token, onClick, onDelete }) => {

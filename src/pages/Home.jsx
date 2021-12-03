@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from "react";
+import "./Home.scss";
+
 import { NavLink, useNavigate } from "react-router-dom";
-import { useMoralis } from "react-moralis";
+import React, { useEffect, useState } from "react";
 
 import ConnectModal from "../components/ConnectModal";
-
-import Pricing from "./Pricing";    
-
-import "./Home.scss";
+import Pricing from "./Pricing";
 import graph from "../assets/graph.svg";
+import { useMoralis } from "react-moralis";
 
 const Home = () => {
     const navigate = useNavigate();

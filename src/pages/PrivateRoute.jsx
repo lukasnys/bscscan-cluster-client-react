@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { useMoralis } from "react-moralis";
 import { Navigate, Outlet } from "react-router";
+import React, { useEffect, useState } from "react";
+
+import { useMoralis } from "react-moralis";
 
 const PrivateRoute = ({ subscriptionRequired }) => {
     const { isAuthenticated, user } = useMoralis();

@@ -1,16 +1,15 @@
+import "./Dashboard.scss";
+
+import { NavLink, useNavigate } from "react-router-dom";
 import React, { useEffect, useState } from "react";
-import { useNavigate, NavLink } from "react-router-dom";
+import { addRecent, getRecents, removeRecent } from "../services/localstorage.service";
 import { useERC20Balances, useMoralis } from "react-moralis";
 
-import { getGraph } from "../services/graph.service";
-import { getRecents, addRecent, removeRecent } from "../services/localstorage.service";
-
-import Tokens from "../components/Tokens";
 import LoadingModal from "../components/LoadingModal";
-
-import "./Dashboard.scss";
-import logoutIcon from '../assets/logout.svg'
+import Tokens from "../components/Tokens";
 import backIcon from '../assets/back-icon.svg'
+import { getGraph } from "../services/graph.service";
+import logoutIcon from '../assets/logout.svg'
 import { useAlert } from "react-alert";
 
 const Dashboard = () => {
