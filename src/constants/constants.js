@@ -1,5 +1,5 @@
-// const BASE_URL = "https://bscscan-cluster.xyz";
-const BASE_URL = "http://localhost";
+const BASE_URL = "https://bscscan-cluster.xyz";
+// const BASE_URL = "http://localhost";
 
 // API
 export const HOLDERS_URL = BASE_URL + ":4444/holders/:contract";
