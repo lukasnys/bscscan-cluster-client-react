@@ -3,7 +3,7 @@ import { useNavigate, NavLink } from "react-router-dom";
 import { useERC20Balances, useMoralis } from "react-moralis";
 
 import { getGraph } from "../services/graph.service";
-import { getRecents, addRecent, removeRecent, getFavorites, removeFavorite } from "../services/localstorage.service";
+import { getRecents, addRecent, removeRecent } from "../services/localstorage.service";
 
 import Tokens from "../components/Tokens";
 import LoadingModal from "../components/LoadingModal";
@@ -11,23 +11,22 @@ import LoadingModal from "../components/LoadingModal";
 import "./Dashboard.scss";
 import logoutIcon from '../assets/logout.svg'
 import backIcon from '../assets/back-icon.svg'
+import { useAlert } from "react-alert";
 
 const Dashboard = () => {
     const { logout, user } = useMoralis();
+    const alert = useAlert();
     const { balances, isLoading, error } = useERC20Balances({chain: "bsc"});
 
     const [loading, setLoading] = useState(false);
     const [contract, setContract] = useState("");
-    const [contractError, setContractError] = useState("");
 
     const [recents, setRecents] = useState([]);
-    const [favorites, setFavorites] = useState([]);
 
     const navigate = useNavigate();
 
     useEffect(() => {
         setRecents(getRecents());
-        setFavorites(getFavorites());
     }, []);
 
     const getGraphNavigate = (contract) => {
@@ -37,10 +36,7 @@ const Dashboard = () => {
             .then(data => {
                 setLoading(false);
 
-                if (!data) {
-                    setContractError("We're currently fetching the data, please try again later.");
-                    return;
-                }
+                if (!data) return alert.error("We're currently fetching the data, please try again later.");
 
                 addRecent(data.token);
 
@@ -51,11 +47,11 @@ const Dashboard = () => {
             .catch(err => {
                 setLoading(false);
                 if(!err.response || err.response.status === 500) {
-                    setContractError("Something wen't wrong on our side, please try again later.")
+                    alert.error("Something wen't wrong on our side, please try again later.")
                 }
                 
                 if(err.response && err.response.status === 200) {
-                    setContractError("Invalid Token Address!");
+                    alert.error("Invalid Token Address!");
                 }
             });
     };
@@ -65,25 +61,12 @@ const Dashboard = () => {
         setRecents(getRecents());
     };
 
-    const deleteFavorite = token => {
-        removeFavorite(token);
-        setFavorites(getFavorites());
-    };
-
     const onSubmit = e => {
         e.preventDefault();
 
-        if (!contract) {
-            setContractError("Token Contract is required!");
-            return;
-        }
+        if (!contract) return alert.error("Token Contract is required!");
 
         getGraphNavigate(contract);
-    };
-
-    const changeContract = contract => {
-        setContractError("");
-        setContract(contract);
     };
 
     return (
@@ -107,7 +90,7 @@ const Dashboard = () => {
                         <div className="find-container">
                             <input
                                 value={contract}
-                                onChange={e => changeContract(e.target.value)}
+                                onChange={e => setContract(e.target.value)}
                                 type="text"
                                 className="form-control"
                                 name="contract"
@@ -115,33 +98,15 @@ const Dashboard = () => {
                             />
                             <input className="btn" type="submit" disabled={loading} value="Search" />
                         </div>
-
-                        <span className="error-text">{contractError}</span>
                     </div>
                 </form>
             </div>
-
-            {!![].length && (
-                <div className="section">
-                    <h2>Featured</h2>
-
-                    <Tokens tokens={[]} onClick={() => {}} />
-                </div>
-            )}
 
             {!!balances && !!balances.length && (
                 <div className="section">
                     <h2>Your tokens</h2>
                     
 
-                </div>
-            )}
-
-            {!!favorites.length && (
-                <div className="section">
-                    <h2>Favorites</h2>
-
-                    <Tokens tokens={favorites} onClick={token => getGraphNavigate(token.token_address)} onDelete={token => deleteFavorite(token)} />
                 </div>
             )}
 
