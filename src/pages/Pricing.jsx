@@ -1,17 +1,21 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Moralis from "moralis";
 import { useMoralis, useWeb3Transfer } from "react-moralis";
+import {useNavigate} from 'react-router-dom';
 import ReactModal from "react-modal";
 
 import ConnectModal from "../components/ConnectModal";
 
 import "./Pricing.scss";
 import graph from "../assets/graph-full-screen.svg";
-import { activateTrial } from "../services/subscription.service";
+import { activateTrial, activateSubscription } from "../services/subscription.service";
+import Plan from "../components/Plan";
 
 const Pricing = () => {
-    Moralis.enableWeb3();   
+    Moralis.enableWeb3();
     const { isAuthenticated, user } = useMoralis();
+
+    const navigate = useNavigate();
 
     const [isMonthly, setIsMonthly] = useState(true);
     const [openConnect, setOpenConnect] = useState(false);
@@ -25,16 +29,37 @@ const Pricing = () => {
         receiver: "0xF34E8aCAcc7dC65989E01DD917359Bd45AAc3B88",
     });
 
+    useEffect(() => {
+        if (user) user.fetch();
+    }, [user]);
+
+    const isAfterToday = _date => {
+        const date = new Date(_date);
+        const today = new Date();
+        return today < date;
+    };
+
+    const isSubscriptionValid = _user => {
+        return _user.get("subscriptionType") !== 0 && isAfterToday(_user.get("subscriptionDate"));
+    };
+
     const transferBnb = async () => {
-        try {
-            await fetch({onError: (err) => console.error(err), onSuccess: (res) => console.log(res)});
-        } catch (err) {
-            console.error(err)
-        }
+        await user.fetch();
+        if (isSubscriptionValid(user)) return;
+
+        await fetch({ onError: err => console.error(err), onSuccess: res => {
+            activateSubscription(user.get("sessionToken"), transactionDetails.type, transactionDetails.plan, res.transactionHash).then(async () => {
+                await user.fetch();
+                navigate('/app')
+            })
+        } });
     };
 
     const freeTrialClicked = async () => {
         if (!isAuthenticated) return setOpenConnect(true);
+
+        await user.fetch();
+        if (user.get("usedTrial")) return;
 
         try {
             const res = await activateTrial(user.get("sessionToken"));
@@ -46,6 +71,7 @@ const Pricing = () => {
 
     const standardClicked = () => {
         if (!isAuthenticated) return setOpenConnect(true);
+
         setTransactionDetails({
             type: isMonthly ? "monthly" : "yearly",
             plan: "standard",
@@ -114,48 +140,35 @@ const Pricing = () => {
                     <span>-20%</span>
                 </div>
 
-                <div className="plans-section plan--trial">
-                    <div className="plan plan--standard">
-                        <div className="plan__tag">Most popular</div>
-                        <div className="plan__header">
-                            <h2>Standard</h2>
-                            <h4>{isMonthly ? "0.01BNB" : "0.1BNB"}</h4>
-                        </div>
-                        <div className="plan__features">
-                            <p>Access to cluster tool</p>
-                        </div>
-                        <div onClick={() => standardClicked()} className="btn plan__button">
-                            Get standard
-                        </div>
-                    </div>
-
-                    <div className="plan plan--trial">
-                        <div className="plan__header">
-                            <h2>Trial</h2>
-                            <h4>Free</h4>
-                        </div>
-                        <div className="plan__features">
-                            <p>Access to cluster tool</p>
-                            <p>7 days free trial</p>
-                        </div>
-                        <div onClick={() => freeTrialClicked()} className="btn plan__button">
-                            Try for free
-                        </div>
-                    </div>
-
-                    <div className="plan plan--pro">
-                        <div className="plan__header">
-                            <h2>Pro</h2>
-                            <h4>{isMonthly ? "0.02BNB" : "0.2BNB"}</h4>
-                        </div>
-                        <div className="plan__features">
-                            <p>Access to cluster tool</p>
-                            <p>Force refresh tokens</p>
-                        </div>
-                        <div onClick={() => proClicked()} className="btn plan__button">
-                            Go pro!
-                        </div>
-                    </div>
+                <div className="plans-section">
+                    <Plan
+                        title="Standard"
+                        price={isMonthly ? "0.01BNB" : "0.1BNB"}
+                        cta="Get standard"
+                        onClick={() => standardClicked()}
+                        features={["Access to cluster tool"]}
+                        subType={2}
+                        mostPopular={true}
+                        classes="plan--standard"
+                    />
+                    <Plan
+                        title="Trial"
+                        price="Free"
+                        cta="Try for free"
+                        onClick={() => freeTrialClicked()}
+                        features={["Access to cluster tool", "7 days free trial"]}
+                        subType={1}
+                        classes="plan--trial"
+                    />
+                    <Plan
+                        title="Pro"
+                        price={isMonthly ? "0.02BNB" : "0.2BNB"}
+                        cta="Go pro!"
+                        onClick={() => proClicked()}
+                        features={["Access to cluster tool", "Force refresh tokens"]}
+                        subType={3}
+                        classes="plan--pro"
+                    />
                 </div>
             </div>
         </>
