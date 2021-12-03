@@ -1,7 +1,8 @@
+import Moralis from "moralis";
 import React from "react";
 import { useMoralis } from "react-moralis";
 
-const Plan = ({ title, price, features, mostPopular, cta, subType, onClick, classes }) => {
+const Plan = ({ title, price, features, mostPopular, cta, subType, onClick, classes, subscription }) => {
     const { user } = useMoralis();
 
     const isAfterToday = _date => {
@@ -10,8 +11,8 @@ const Plan = ({ title, price, features, mostPopular, cta, subType, onClick, clas
         return today < date;
     };
 
-    const isSubscriptionValid = _user => {
-        return _user.get("subscriptionType") !== 0 && isAfterToday(_user.get("subscriptionDate"));
+    const isSubscriptionValid = () => {
+        return subscription && subscription.subType !== 0 && isAfterToday(subscription.subDate);
     };
 
     return (
@@ -26,8 +27,8 @@ const Plan = ({ title, price, features, mostPopular, cta, subType, onClick, clas
                     <p key={i}>{feature}</p>
                 ))}
             </div>
-            {user && isSubscriptionValid(user)
-                ? user.get("subscriptionType") === subType && (
+            {user && isSubscriptionValid()
+                ? subscription.subType === subType && (
                       <div className="plan__button plan__button--selected">Current plan</div>
                   )
                 : (subType === 1 && user && user.get("usedTrial")) || (
