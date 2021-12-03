@@ -1,22 +1,29 @@
 @import "../variables.module.scss";
 
-.main-token-modal-overlay {
-    display: grid;
-    place-items: center;
-
-    background-color: $primary-bg-opacity;
-
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-}
-
 .main-token-modal-content {
-    color: white;
-    padding: 2rem;
-    background: $primary-bg;
+    text-align: center;
+
+    .token-title {
+        color: $primary;
+    }
+
+    h3 {
+        opacity: 0.87;
+    }
+
+    .subtitle {
+        margin: 1rem 0 0.5rem;
+        color: $primary;
+        text-align: center;
+    }
+
+    a {
+        text-align: center;
+        display: block;
+        opacity: 0.6;
+        color: white;
+        text-decoration: none;
+    }
 }
 
 .main-page {
@@ -39,10 +46,15 @@
         }
 
         .container {
+            cursor: pointer;
             display: grid;
             place-items: center;
-            border-radius: 10px;
+            border-radius: 0.5rem;
             background: $primary-bg-opacity;
+
+            &:hover {
+                background: $primary-bg-opacity-hover;
+            }
         }
 
         img {

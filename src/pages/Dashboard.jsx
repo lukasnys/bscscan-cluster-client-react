@@ -1,45 +1,46 @@
-import React, { useContext, useEffect, useState } from "react";
-import { useNavigate, NavLink } from "react-router-dom";
-
 import "./Dashboard.scss";
-import logoutIcon from '../assets/logout.svg'
-import backIcon from '../assets/back-icon.svg'
 
-import { getGraph } from "../services/graph.service";
-import { logout } from '../services/auth.service';
-import { getRecents, addRecent, removeRecent, getFavorites, removeFavorite } from "../services/localstorage.service";
-import { UserContext } from "../context/user.context";
-import Tokens from "../components/Tokens";
+import { NavLink, useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { addRecent, getRecents, removeRecent } from "../services/localstorage.service";
+import { useERC20Balances, useMoralis } from "react-moralis";
+
 import LoadingModal from "../components/LoadingModal";
+import Tokens from "../components/Tokens";
+import backIcon from '../assets/back-icon.svg'
+import { getGraph } from "../services/graph.service";
+import logoutIcon from '../assets/logout.svg'
+import { useAlert } from "react-alert";
 
 const Dashboard = () => {
-    const { accessToken, setCurrentUser, setAccessToken } = useContext(UserContext);
+    const { logout, user } = useMoralis();
+    const alert = useAlert();
+
+    const { fetchERC20Balances, data } = useERC20Balances();
 
     const [loading, setLoading] = useState(false);
     const [contract, setContract] = useState("");
-    const [contractError, setContractError] = useState("");
 
     const [recents, setRecents] = useState([]);
-    const [favorites, setFavorites] = useState([]);
 
     const navigate = useNavigate();
 
     useEffect(() => {
         setRecents(getRecents());
-        setFavorites(getFavorites());
     }, []);
 
-    const getGraphNavigate = (contract, accessToken) => {
+    useEffect(() => {
+        if(user) fetchERC20Balances();
+    }, [user]);
+
+    const getGraphNavigate = (contract) => {
         setLoading(true);
 
-        getGraph(contract, accessToken)
+        getGraph(contract, user.get("sessionToken"))
             .then(data => {
                 setLoading(false);
 
-                if (!data) {
-                    setContractError("We're currently fetching the data, please try again later.");
-                    return;
-                }
+                if (!data) return alert.error("We're currently fetching the data, please try again later.");
 
                 addRecent(data.token);
 
@@ -50,48 +51,26 @@ const Dashboard = () => {
             .catch(err => {
                 setLoading(false);
                 if(!err.response || err.response.status === 500) {
-                    setContractError("Something wen't wrong on our side, please try again later.")
+                    alert.error("Something wen't wrong on our side, please try again later.")
                 }
                 
                 if(err.response && err.response.status === 200) {
-                    setContractError("Invalid Token Address!");
+                    alert.error("Invalid Token Address!");
                 }
             });
     };
-
-    const logoutCurrentUser = async () => {
-        navigate('/');
-        await logout(setCurrentUser, setAccessToken);
-    }
-
-    const selectToken = token => {
-        getGraphNavigate(token.token_address, accessToken);
-    };
-
+    
     const deleteRecent = token => {
         removeRecent(token);
         setRecents(getRecents());
     };
 
-    const deleteFavorite = token => {
-        removeFavorite(token);
-        setFavorites(getFavorites());
-    };
-
     const onSubmit = e => {
         e.preventDefault();
 
-        if (!contract) {
-            setContractError("Token Contract is required!");
-            return;
-        }
+        if (!contract) return alert.error("Token Contract is required!");
 
-        getGraphNavigate(contract, accessToken);
-    };
-
-    const changeContract = contract => {
-        setContractError("");
-        setContract(contract);
+        getGraphNavigate(contract);
     };
 
     return (
@@ -101,7 +80,7 @@ const Dashboard = () => {
             <div className="header">
                 <NavLink to="/" className="header-btn"><img src={backIcon} alt="logout" /><span>Back</span></NavLink>
                 <h1>Dashboard</h1>
-                <div onClick={() => {logoutCurrentUser()}} className="header-btn"><span>Logout</span><img src={logoutIcon} alt="logout" /></div>
+                <div onClick={() => {logout()}} className="header-btn"><span>Logout</span><img src={logoutIcon} alt="logout" /></div>
             </div>
 
             <div className="section">
@@ -115,7 +94,7 @@ const Dashboard = () => {
                         <div className="find-container">
                             <input
                                 value={contract}
-                                onChange={e => changeContract(e.target.value)}
+                                onChange={e => setContract(e.target.value)}
                                 type="text"
                                 className="form-control"
                                 name="contract"
@@ -123,25 +102,15 @@ const Dashboard = () => {
                             />
                             <input className="btn" type="submit" disabled={loading} value="Search" />
                         </div>
-
-                        <span className="error-text">{contractError}</span>
                     </div>
                 </form>
             </div>
 
-            {!![].length && (
+            {!!data && !!data.length && (
                 <div className="section">
-                    <h2>Featured</h2>
-
-                    <Tokens tokens={[]} onClick={() => {}} />
-                </div>
-            )}
-
-            {!!favorites.length && (
-                <div className="section">
-                    <h2>Favorites</h2>
-
-                    <Tokens tokens={favorites} onClick={token => selectToken(token)} onDelete={token => deleteFavorite(token)} />
+                    <h2>Your tokens</h2>
+                    
+                    <Tokens tokens={data} onClick={token => getGraphNavigate(token.token_address)} />
                 </div>
             )}
 
@@ -151,7 +120,7 @@ const Dashboard = () => {
                 <Tokens
                     nothingText="Nothing to see here, visit a token to get started!"
                     tokens={recents}
-                    onClick={token => selectToken(token)}
+                    onClick={token => getGraphNavigate(token.token_address)}
                     onDelete={token => deleteRecent(token)}
                 />
             </div>

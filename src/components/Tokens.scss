@@ -1,14 +1,11 @@
-p {
-    color: white;
-}
-
 .tokens-container {
     color: white;
+
     display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
     column-gap: 2rem;
+    flex-wrap: nowrap;
     white-space: nowrap;
+    overflow-x: auto;
 
     &::-webkit-scrollbar {
         width: 20px;

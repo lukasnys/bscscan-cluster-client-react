@@ -1,12 +1,29 @@
 import axios from "axios";
-import { GRAPH_URL } from "../constants/constants";
+import { FORCE_GRAPH_URL, GRAPH_URL } from "../constants/constants";
 
-export const getGraph = async (contract, accessToken) => {
+export const getGraph = (contract, sessionId, force = false) => {
+    if (force) return forceGetGraphUtil(contract, sessionId);
+    else return getGraphUtil(contract, sessionId);
+};
+
+const getGraphUtil = async (contract, sessionId) => {
     const url = GRAPH_URL.replace(":contract", contract);
 
     const res = await axios.get(url, {
         headers: {
-            authorization: `Bearer ${accessToken}`,
+            Session: sessionId,
+        },
+    });
+
+    return res.data;
+};
+
+const forceGetGraphUtil = async (contract, sessionId) => {
+    const url = FORCE_GRAPH_URL.replace(":contract", contract);
+
+    const res = await axios.get(url, {
+        headers: {
+            Session: sessionId,
         },
     });
 

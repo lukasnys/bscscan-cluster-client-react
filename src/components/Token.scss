@@ -2,11 +2,15 @@
 
 .token {
     cursor: pointer;
-    padding: 2rem;
-    border-radius: 10px;
     background-color: $primary-bg;
+    padding: $padding;
+    border-radius: 1rem;
 
-    .token-header {
+    &:hover {
+        background-color: $primary-bg-hover;
+    }
+
+    &__header {
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -15,7 +19,7 @@
         margin-bottom: 0.5rem;
     }
 
-    img {
+    &__close {
         width: 2rem;
         height: 2rem;
         padding: 0.5rem;
