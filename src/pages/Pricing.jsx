@@ -34,7 +34,6 @@ const Pricing = () => {
         receiver: "0xF34E8aCAcc7dC65989E01DD917359Bd45AAc3B88",
     });
 
-    console.log("effect");
     useEffect(() => {
         Moralis.enableWeb3().catch(err => {});
         if (!user) return;
