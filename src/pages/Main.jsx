@@ -6,6 +6,7 @@ import { addRecent, removeRecent } from "../services/localstorage.service";
 import { useNavigate, useParams } from "react-router";
 
 import LoadingModal from "../components/LoadingModal";
+import Moralis from "moralis";
 import ReactModal from "react-modal";
 import back from "../assets/back-icon.svg";
 import bscscan from "../assets/bscscan-logo.svg";
@@ -71,7 +72,10 @@ const Main = () => {
 
     const forceRefresh = async () => {
         await user.fetch();
-        if (user.get("subscriptionType") !== 3) return alert.info("This is a PRO feature");
+        const query = new Moralis.Query("Subscription");
+        query.equalTo("user", user);
+        const data = await query.find();
+        if (data[0].get("subscriptionType") !== 3) return alert.info("This is a PRO feature");
 
         setLoading(true);
         getGraphAndSetData(true);
