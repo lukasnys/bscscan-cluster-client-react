@@ -32,6 +32,20 @@ html {
     background: radial-gradient(circle, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
 }
 
+.alert {
+    padding: 1.25rem 2.5rem;
+    margin-bottom: 1rem;
+
+    background-color: $primary-bg;
+    color: white;
+
+    border-radius: $border-radius;
+
+    filter: drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.5));
+
+    font-size: 1.125rem;
+}
+
 .modal-overlay {
     position: fixed;
     top: 0;
