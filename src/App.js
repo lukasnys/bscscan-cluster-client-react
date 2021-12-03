@@ -1,14 +1,14 @@
-import React from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import { MoralisProvider } from "react-moralis";
-import { transitions, positions, Provider as AlertProvider } from "react-alert";
-import ReactModal from "react-modal";
+import { Provider as AlertProvider, positions, transitions } from "react-alert";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 
+import Dashboard from "./pages/Dashboard";
 import Home from "./pages/Home";
 import Main from "./pages/Main";
-import Dashboard from "./pages/Dashboard";
+import { MoralisProvider } from "react-moralis";
 import Pricing from "./pages/Pricing";
 import PrivateRoute from "./pages/PrivateRoute";
+import React from "react";
+import ReactModal from "react-modal";
 
 function App() {
     ReactModal.setAppElement("#root");
@@ -33,7 +33,7 @@ function App() {
                         <Route path="/pricing" element={<PrivateRoute subscriptionRequired={false} />}>
                             <Route path="/pricing" element={<Pricing />} />
                         </Route>
-                        <Route path="/app" element={<PrivateRoute />}>
+                        <Route path="/app" element={<PrivateRoute subscriptionRequired={true} />}>
                             <Route path="/app" element={<Dashboard />} />
                             <Route path="/app/:contract" element={<Main />} />
                         </Route>
