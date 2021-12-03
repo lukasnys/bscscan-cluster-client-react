@@ -137,7 +137,7 @@
             }
 
             &__header {
-                padding: 2rem 3rem;
+                padding: 1rem 3rem;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
@@ -156,6 +156,10 @@
                 }
             }
 
+            &--standard .plan__header {
+                padding: 2rem 3rem;
+            }
+
             &__features {
                 margin: 2rem;
                 display: flex;
@@ -172,6 +176,14 @@
             &__button {
                 border-radius: 0 0 $border-radius $border-radius;
                 padding: 1rem 0;
+            }
+
+            &__button--selected {
+                border-top: 1px solid white;
+                font-family: "Montserrat";
+                font-size: 1.25rem;
+                text-transform: uppercase;
+                text-align: center;
             }
         }
     }
