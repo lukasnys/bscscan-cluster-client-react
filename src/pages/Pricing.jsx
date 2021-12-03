@@ -11,7 +11,7 @@ import Plan from "../components/Plan";
 import ReactModal from "react-modal";
 import graph from "../assets/graph-full-screen.svg";
 import { useAlert } from "react-alert";
-import {useNavigate} from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 
 const Pricing = () => {
     const { isAuthenticated, user } = useMoralis();
@@ -21,6 +21,8 @@ const Pricing = () => {
 
     const [isMonthly, setIsMonthly] = useState(true);
     const [openConnect, setOpenConnect] = useState(false);
+
+    const [subscription, setSubscription] = useState();
 
     const [openTransaction, setOpenTransaction] = useState(false);
     const [transactionDetails, setTransactionDetails] = useState({ type: "monthly", plan: "standard", price: 0.01 });
@@ -34,9 +36,26 @@ const Pricing = () => {
     });
 
     useEffect(() => {
-        if (user) user.fetch();
-        Moralis.enableWeb3().catch(err => {})
+        Moralis.enableWeb3().catch(err => {});
+        if (!user) return;
+        fetchSubscription();
     }, [user]);
+
+    const fetchSubscription = async () => {
+        await user.fetch();
+        const query = new Moralis.Query("Subscription");
+        query.equalTo("user", user);
+        const data = await query.find();
+
+        if (data.length !== 1) return;
+        const sub = {
+            subType: data[0].get("subscriptionType"),
+            subDate: data[0].get("subscriptionDate"),
+            usedTrial: data[0].get("usedTrial"),
+        };
+
+        if (sub !== subscription) setSubscription(sub);
+    };
 
     const isAfterToday = _date => {
         const date = new Date(_date);
@@ -44,46 +63,61 @@ const Pricing = () => {
         return today < date;
     };
 
-    const isSubscriptionValid = _user => {
-        return _user.get("subscriptionType") !== 0 && isAfterToday(_user.get("subscriptionDate"));
+    const isSubscriptionValid = () => {
+        return subscription && subscription.subType !== 0 && isAfterToday(subscription.subDate);
     };
 
     const transferBnb = async () => {
-        await user.fetch();
-        if (isSubscriptionValid(user)) return;
+        await fetchSubscription();
+        if (isSubscriptionValid()) return;
 
         setLoading(true);
         setOpenTransaction(false);
 
-        await fetch({ onError: err => {
-            alert.error("Something wen't wrong, if your selected plan didn't get activated please contact us directly.")
-            setLoading(false);
-        }, onSuccess: res => {
-            activateSubscription(user.get("sessionToken"), transactionDetails.type, transactionDetails.plan, res.transactionHash).then(async () => {
+        await fetch({
+            onError: err => {
+                alert.error("Something wen't wrong, please try again.");
                 setLoading(false);
-                await user.fetch();
-                navigate('/app')
-            })
-        } });
+            },
+            onSuccess: res => {
+                activateSubscription(
+                    user.get("sessionToken"),
+                    transactionDetails.type,
+                    transactionDetails.plan,
+                    res.transactionHash
+                )
+                    .then(async () => {
+                        setLoading(false);
+                        navigate("/app");
+                    })
+                    .catch(err => {
+                        alert.error(
+                            "Something wen't wrong, if your selected plan didn't get activated please contact us directly."
+                        );
+                    });
+            },
+        });
     };
 
     const freeTrialClicked = async () => {
         if (!isAuthenticated) return setOpenConnect(true);
 
-        await user.fetch();
-        if (user.get("usedTrial")) return;
+        await fetchSubscription();
+        if (subscription && subscription.usedTrial) return;
 
         try {
             await activateTrial(user.get("sessionToken"));
-            await user.fetch();
-            navigate('/app');
+            navigate("/app");
         } catch (err) {
             alert.error("Something wen't wrong, please try again later.");
         }
     };
 
-    const standardClicked = () => {
+    const standardClicked = async () => {
         if (!isAuthenticated) return setOpenConnect(true);
+
+        await fetchSubscription();
+        if(isSubscriptionValid()) return;
 
         setTransactionDetails({
             type: isMonthly ? "monthly" : "yearly",
@@ -93,15 +127,19 @@ const Pricing = () => {
         setOpenTransaction(true);
     };
 
-    const proClicked = () => {
+    const proClicked = async () => {
         if (!isAuthenticated) return setOpenConnect(true);
+
+        await fetchSubscription();
+        if(isSubscriptionValid()) return;
+
         setTransactionDetails({ type: isMonthly ? "monthly" : "yearly", plan: "pro", price: isMonthly ? 0.02 : 0.2 });
         setOpenTransaction(true);
     };
 
     return (
         <>
-            <LoadingModal isOpen={loading}  />
+            <LoadingModal isOpen={loading} />
             <ConnectModal
                 isOpen={openConnect}
                 setIsOpen={open => setOpenConnect(open)}
@@ -159,6 +197,7 @@ const Pricing = () => {
                         subType={2}
                         mostPopular={true}
                         classes="plan--standard"
+                        subscription={subscription}
                     />
                     <Plan
                         title="Trial"
@@ -168,6 +207,7 @@ const Pricing = () => {
                         features={["Access to cluster tool", "7 days free trial"]}
                         subType={1}
                         classes="plan--trial"
+                        subscription={subscription}
                     />
                     <Plan
                         title="Pro"
@@ -177,6 +217,7 @@ const Pricing = () => {
                         features={["Access to cluster tool", "Force refresh tokens"]}
                         subType={3}
                         classes="plan--pro"
+                        subscription={subscription}
                     />
                 </div>
             </div>
