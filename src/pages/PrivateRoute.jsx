@@ -24,7 +24,7 @@ const PrivateRoute = ({ subscriptionRequired }) => {
         const subType = user.get("subscriptionType");
         const subDate = user.get("subscriptionDate");
 
-        if (subType === 0 || !subDate || !isAfterToday(subDate)) return <Navigate to="/" />;
+        if (subType === 0 || !subDate || !isAfterToday(subDate)) return <Navigate to="/pricing" />;
         else return <Outlet />;
 
     } else return isAuthenticated ? <Outlet /> : loaded && <Navigate to="/" />;
