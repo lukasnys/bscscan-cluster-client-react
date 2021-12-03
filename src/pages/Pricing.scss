@@ -2,10 +2,22 @@
 
 .transaction-modal-content {
     text-align: center;
+    border: 1px solid white;
 
-    h2,
-    div {
+    h2 {
         margin-bottom: 1rem;
+    }
+
+    .subtitle {
+        color: $primary;
+    }
+
+    p {
+        margin-bottom: 0.5rem;
+
+        &:last-of-type {
+            margin-bottom: 1rem;
+        }
     }
 }
 

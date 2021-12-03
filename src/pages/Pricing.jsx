@@ -5,6 +5,7 @@ import {useNavigate} from 'react-router-dom';
 import ReactModal from "react-modal";
 
 import ConnectModal from "../components/ConnectModal";
+import LoadingModal from "../components/LoadingModal";
 
 import "./Pricing.scss";
 import graph from "../assets/graph-full-screen.svg";
@@ -12,7 +13,6 @@ import { activateTrial, activateSubscription } from "../services/subscription.se
 import Plan from "../components/Plan";
 
 const Pricing = () => {
-    Moralis.enableWeb3();
     const { isAuthenticated, user } = useMoralis();
 
     const navigate = useNavigate();
@@ -23,6 +23,8 @@ const Pricing = () => {
     const [openTransaction, setOpenTransaction] = useState(false);
     const [transactionDetails, setTransactionDetails] = useState({ type: "monthly", plan: "standard", price: 0.01 });
 
+    const [loading, setLoading] = useState(false);
+
     const { fetch } = useWeb3Transfer({
         type: "native",
         amount: Moralis.Units.ETH(transactionDetails.price),
@@ -31,6 +33,7 @@ const Pricing = () => {
 
     useEffect(() => {
         if (user) user.fetch();
+        Moralis.enableWeb3().catch(err => {})
     }, [user]);
 
     const isAfterToday = _date => {
@@ -47,8 +50,15 @@ const Pricing = () => {
         await user.fetch();
         if (isSubscriptionValid(user)) return;
 
-        await fetch({ onError: err => console.error(err), onSuccess: res => {
+        setLoading(true);
+        setOpenTransaction(false);
+
+        await fetch({ onError: err => {
+            // TODO show message; something wen't wrong
+            setLoading(false);
+        }, onSuccess: res => {
             activateSubscription(user.get("sessionToken"), transactionDetails.type, transactionDetails.plan, res.transactionHash).then(async () => {
+                setLoading(false);
                 await user.fetch();
                 navigate('/app')
             })
@@ -88,6 +98,7 @@ const Pricing = () => {
 
     return (
         <>
+            <LoadingModal isOpen={loading}  />
             <ConnectModal
                 isOpen={openConnect}
                 setIsOpen={open => setOpenConnect(open)}
@@ -103,17 +114,12 @@ const Pricing = () => {
                 className="modal-content transaction-modal-content"
             >
                 <h2>Transaction details</h2>
-                <div>
-                    <p>
-                        {transactionDetails.plan === "standard" ? "Standard" : "Pro"} plan for 1{" "}
-                        {transactionDetails.type === "monthly" ? "month" : "year"}.
-                    </p>
-                    <p>
-                        You'll pay {transactionDetails.price}BNB for 1{" "}
-                        {transactionDetails.type === "monthly" ? "month" : "year"} of the{" "}
-                        {transactionDetails.plan === "standard" ? "Standard" : "Pro"} plan.
-                    </p>
-                </div>
+                <h4 className="subtitle">Plan</h4>
+                <p>{transactionDetails.plan === "standard" ? "Standard" : "Pro"} plan</p>
+                <h4 className="subtitle">Duration</h4>
+                <p>1 {transactionDetails.type === "monthly" ? "month" : "year"}</p>
+                <h4 className="subtitle">Price</h4>
+                <p>{transactionDetails.price}BNB</p>
                 <button onClick={() => transferBnb()} className="btn">
                     Start transaction
                 </button>
