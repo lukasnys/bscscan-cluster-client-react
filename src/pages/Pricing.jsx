@@ -19,7 +19,7 @@ const Pricing = () => {
     const navigate = useNavigate();
 
     const [isMonthly, setIsMonthly] = useState(true);
-    const [openrConnect, setOpenConnect] = useState(false);
+    const [openConnect, setOpenConnect] = useState(false);
     const [openTransaction, setOpenTransaction] = useState(false);
 
     const [subscription, setSubscription] = useState();
