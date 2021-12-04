@@ -27,13 +27,13 @@ const Dashboard = () => {
 
     useEffect(() => setRecents(getRecents()), []);
     useEffect(() => {
+        const fetchERCBalances = async () => {
+            await user.fetch();
+            await fetchERC20Balances({ params: { address: user.get("ethAddress") } });
+        };
+
         if (user) fetchERCBalances();
     }, [user]);
-
-    const fetchERCBalances = async () => {
-        await user.fetch();
-        await fetchERC20Balances({ params: { address: user.get("ethAddress") } });
-    };
 
     const getGraphNavigate = contract => {
         setLoading(true);

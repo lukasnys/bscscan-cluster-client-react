@@ -19,7 +19,7 @@ const Pricing = () => {
     const navigate = useNavigate();
 
     const [isMonthly, setIsMonthly] = useState(true);
-    const [openConnect, setOpenConnect] = useState(false);
+    const [openrConnect, setOpenConnect] = useState(false);
     const [openTransaction, setOpenTransaction] = useState(false);
 
     const [subscription, setSubscription] = useState();
@@ -41,6 +41,8 @@ const Pricing = () => {
     }, [user]);
 
     const fetchSubscription = async () => {
+        if(!user || !isAuthenticated) return;
+        
         await user.fetch();
         const query = new Moralis.Query("Subscription");
         query.equalTo("user", user);

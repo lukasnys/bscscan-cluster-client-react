@@ -20,6 +20,8 @@ const PrivateRoute = ({ subscriptionRequired }) => {
 
     useEffect(() => {
         const fetchSubscription = async () => {
+            if(!user || !isAuthenticated) return;
+            
             await user.fetch();
             const query = new Moralis.Query("Subscription");
             query.equalTo("user", user);
