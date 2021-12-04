@@ -7,7 +7,7 @@ const Tokens = ({ nothingText, tokens, onClick, onDelete }) => {
     return (
         <>
             {!tokens.length ? (
-                <p>{nothingText}</p>
+                <p className="nothing-text">{nothingText}</p>
             ) : (
                 <div className="tokens-container">
                     {tokens.map(token => (
