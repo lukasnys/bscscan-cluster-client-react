@@ -7,14 +7,16 @@ import { useERC20Balances, useMoralis } from "react-moralis";
 
 import LoadingModal from "../components/LoadingModal";
 import Tokens from "../components/Tokens";
-import backIcon from '../assets/back-icon.svg'
+import backIcon from "../assets/back-icon.svg";
 import { getGraph } from "../services/graph.service";
-import logoutIcon from '../assets/logout.svg'
+import logoutIcon from "../assets/logout.svg";
 import { useAlert } from "react-alert";
 
 const Dashboard = () => {
-    const { logout, user } = useMoralis();
     const alert = useAlert();
+    const navigate = useNavigate();
+
+    const { logout, user } = useMoralis();
 
     const { fetchERC20Balances, data } = useERC20Balances();
 
@@ -23,17 +25,17 @@ const Dashboard = () => {
 
     const [recents, setRecents] = useState([]);
 
-    const navigate = useNavigate();
-
+    useEffect(() => setRecents(getRecents()), []);
     useEffect(() => {
-        setRecents(getRecents());
-    }, []);
-
-    useEffect(() => {
-        if(user) fetchERC20Balances();
+        if (user) fetchERCBalances();
     }, [user]);
 
-    const getGraphNavigate = (contract) => {
+    const fetchERCBalances = async () => {
+        await user.fetch();
+        await fetchERC20Balances({ params: { address: user.get("ethAddress") } });
+    };
+
+    const getGraphNavigate = contract => {
         setLoading(true);
 
         getGraph(contract, user.get("sessionToken"))
@@ -50,16 +52,16 @@ const Dashboard = () => {
             })
             .catch(err => {
                 setLoading(false);
-                if(!err.response || err.response.status === 500) {
-                    alert.error("Something wen't wrong on our side, please try again later.")
+                if (!err.response || err.response.status === 500) {
+                    alert.error("Something wen't wrong on our side, please try again later.");
                 }
-                
-                if(err.response && err.response.status === 200) {
+
+                if (err.response && err.response.status === 200) {
                     alert.error("Invalid Token Address!");
                 }
             });
     };
-    
+
     const deleteRecent = token => {
         removeRecent(token);
         setRecents(getRecents());
@@ -78,9 +80,20 @@ const Dashboard = () => {
             <LoadingModal isOpen={loading} />
 
             <div className="header">
-                <NavLink to="/" className="header-btn"><img src={backIcon} alt="logout" /><span>Back</span></NavLink>
+                <NavLink to="/" className="header-btn">
+                    <img src={backIcon} alt="logout" />
+                    <span>Back</span>
+                </NavLink>
                 <h1>Dashboard</h1>
-                <div onClick={() => {logout()}} className="header-btn"><span>Logout</span><img src={logoutIcon} alt="logout" /></div>
+                <div
+                    onClick={() => {
+                        logout();
+                    }}
+                    className="header-btn"
+                >
+                    <span>Logout</span>
+                    <img src={logoutIcon} alt="logout" />
+                </div>
             </div>
 
             <div className="section">
@@ -109,7 +122,7 @@ const Dashboard = () => {
             {!!data && !!data.length && (
                 <div className="section">
                     <h2>Your tokens</h2>
-                    
+
                     <Tokens tokens={data} onClick={token => getGraphNavigate(token.token_address)} />
                 </div>
             )}
