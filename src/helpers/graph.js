@@ -1,6 +1,8 @@
 import * as d3 from "d3";
 
 const onClickHelper = (event, node, graph, onClick) => {
+    d3.selectAll(".active").attr("class", "");
+
     const visited = [node.id];
     const queue = [node.id];
 
@@ -16,6 +18,10 @@ const onClickHelper = (event, node, graph, onClick) => {
             }
         }
     }
+
+    d3.selectAll("line")
+        .filter(link => visited.includes(link.source.id) || visited.includes(link.target.id))
+        .attr("class", "active");
 
     const cluster = graph.holders.filter(h => visited.includes(h.id));
 
@@ -90,7 +96,6 @@ const drawGraph = (graph, onClick) => {
         .enter()
         .append("circle")
         .attr("r", e => 15 * Math.sqrt(e.percentage))
-        .attr("data-id", e => e.id)
         .attr("fill", "#dd4854")
         .attr("stroke", "#dd4854")
         .call(drag(simulation))

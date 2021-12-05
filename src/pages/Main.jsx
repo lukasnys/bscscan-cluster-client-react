@@ -63,8 +63,6 @@ const Main = () => {
     };
 
     const selectCluster = (event, node, cluster) => {
-        removeActiveClasses();
-
         event.target.classList.add("active");
 
         setWallet(node);
