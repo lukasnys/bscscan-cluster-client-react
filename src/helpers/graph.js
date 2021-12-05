@@ -32,7 +32,10 @@ const drawGraph = (graph, onClick) => {
     const connections = graph.links;
 
     // Map source, target properties => index in holders array instead of to id
-    connections.map(c => ({ source: holders.findIndex(h => h.id === c.source), target: holders.findIndex(h => h.id === c.target) }));
+    connections.map(c => ({
+        source: holders.findIndex(h => h.id === c.source),
+        target: holders.findIndex(h => h.id === c.target),
+    }));
 
     const width = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
     const height = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
@@ -50,7 +53,7 @@ const drawGraph = (graph, onClick) => {
                 })
                 .links(connections)
         )
-        .force("charge", d3.forceManyBody().strength(-50).distanceMax(250))
+        .force("charge", d3.forceManyBody().strength(-30).distanceMax(200))
         .force("center", d3.forceCenter(width / 2, height / 2))
         .force(
             "collision",
@@ -95,7 +98,7 @@ const drawGraph = (graph, onClick) => {
             onClickHelper(e, n, graph, onClick);
         });
 
-    const link = svg.selectAll("line").data(connections).enter().append("line").style("stroke", "#ffffff");
+    const link = svg.selectAll("line").data(connections).enter().append("line");
 
     function ticked() {
         link.attr("x1", d => d.source.x)
