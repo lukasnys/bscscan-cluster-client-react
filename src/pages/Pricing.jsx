@@ -197,7 +197,7 @@ const Pricing = () => {
                         onClick={() => standardClicked()}
                         features={["Access to cluster tool"]}
                         subType={2}
-                        mostPopular={true}
+                        tag="Most popular"
                         classes="plan--standard"
                         subscription={subscription}
                     />
