@@ -2,6 +2,7 @@ import "./Pricing.scss";
 
 import React, { useEffect, useState } from "react";
 import { activateSubscription, activateTrial } from "../services/subscription.service";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useMoralis, useWeb3Transfer } from "react-moralis";
 
 import ConnectModal from "../components/ConnectModal";
@@ -9,14 +10,15 @@ import LoadingModal from "../components/LoadingModal";
 import Moralis from "moralis";
 import Plan from "../components/Plan";
 import ReactModal from "react-modal";
+import back from "../assets/back-icon.svg";
 import graph from "../assets/graph-full-screen.svg";
 import { useAlert } from "react-alert";
-import { useNavigate } from "react-router-dom";
 
 const Pricing = () => {
     const { isAuthenticated, user } = useMoralis();
     const alert = useAlert();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const [isMonthly, setIsMonthly] = useState(true);
     const [openConnect, setOpenConnect] = useState(false);
@@ -169,6 +171,7 @@ const Pricing = () => {
             </ReactModal>
 
             <div className="pricing-page gradient-background">
+                {location && location.pathname === "/pricing" && <img onClick={() => navigate("/")} className="back" src={back} alt="back" />}
                 <img className="graph" src={graph} alt="" />
                 <h1 className="title">Pricing</h1>
 

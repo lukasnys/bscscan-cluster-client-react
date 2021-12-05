@@ -14,8 +14,10 @@ const Plan = ({ title, price, features, tag, cta, subType, onClick, classes, sub
         return subscription && subscription.subType !== 0 && isAfterToday(subscription.subDate);
     };
 
+    const hasTag = (subscription && subscription.subType === subType) || (!subscription && tag);
+
     return (
-        <div className={`plan ${classes}`}>
+        <div className={`plan ${classes} ${hasTag ? "tag" : ""}`}>
             {subscription && subscription.subType === subType ? <div className="plan__tag">Current plan</div> : (!subscription && tag && <div className="plan__tag">{tag}</div>)}
             <div className="plan__header">
                 <h2>{title}</h2>
