@@ -1,31 +1,5 @@
 @import "../variables.module.scss";
 
-.main-token-modal-content {
-    text-align: center;
-
-    .token-title {
-        color: $primary;
-    }
-
-    h3 {
-        opacity: 0.87;
-    }
-
-    .subtitle {
-        margin: 1rem 0 0.5rem;
-        color: $primary;
-        text-align: center;
-    }
-
-    a {
-        text-align: center;
-        display: block;
-        opacity: 0.6;
-        color: white;
-        text-decoration: none;
-    }
-}
-
 .main-page {
     height: 100;
 
@@ -73,9 +47,6 @@
     }
 
     .wallet-container {
-        top: 1rem;
-        right: 1rem;
-        padding: 2rem;
         border-radius: 10px;
         background: $primary-bg-opacity;
         width: fit-content;
