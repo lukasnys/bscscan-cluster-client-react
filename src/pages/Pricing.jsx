@@ -15,7 +15,7 @@ import graph from "../assets/graph-full-screen.svg";
 import { useAlert } from "react-alert";
 
 const Pricing = () => {
-    const { isAuthenticated, user } = useMoralis();
+    const { isAuthenticated, user, logout } = useMoralis();
     const alert = useAlert();
     const navigate = useNavigate();
     const location = useLocation();
@@ -40,12 +40,17 @@ const Pricing = () => {
         Moralis.enableWeb3().catch(err => {});
         if (!user) return;
         fetchSubscription();
-    }, [user]);
+    }, [user, isAuthenticated]);
 
     const fetchSubscription = async () => {
         if(!user || !isAuthenticated) return;
         
-        await user.fetch();
+        try {
+            await user.fetch()
+        } catch (err) {
+            return logout();
+        } 
+        
         const query = new Moralis.Query("Subscription");
         query.equalTo("user", user);
         const data = await query.find();

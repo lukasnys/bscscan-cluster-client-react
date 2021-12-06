@@ -78,6 +78,7 @@
         padding: 2rem;
         border-radius: 10px;
         background: $primary-bg-opacity;
+        width: fit-content;
 
         .wallet-header {
             display: flex;
@@ -109,11 +110,17 @@
     circle {
         fill-opacity: 0.25;
         stroke-width: 1.5px;
-    }
 
-    circle.active {
-        stroke-width: 3px;
-        stroke: white;
+        &:hover {
+            fill-opacity: 0.75;
+            stroke: white;
+        }
+
+        &.active {
+            fill-opacity: 0.75;
+            stroke-width: 3px;
+            stroke: white;
+        }
     }
 
     line {

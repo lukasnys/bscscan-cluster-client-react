@@ -52,7 +52,7 @@ const Main = () => {
         setToken(token);
     };
 
-    const shortenText = (text, n, offset = 3) => {
+    const shortenText = (text, n = 16, offset = 4) => {
         if (text.length < n + offset) return text;
         return text.substring(0, n - offset) + "..." + text.substring(text.length - offset, text.length);
     };
@@ -60,12 +60,6 @@ const Main = () => {
     const getDateString = _date => {
         const date = new Date(_date);
         return date.getFullYear() + "-" + (date.getMonth() + (1 % 12)) + "-" + date.getDate();
-    };
-
-    const selectCluster = (event, node, cluster) => {
-        event.target.classList.add("active");
-
-        setWallet(node);
     };
 
     const forceRefresh = async () => {
@@ -105,7 +99,7 @@ const Main = () => {
         setGraph({ holders, links });
 
         const realHolders = holders.filter(h => !h.is_contract && !h.name);
-        drawGraph({ holders: realHolders, links }, selectCluster);
+        drawGraph({ holders: realHolders, links }, (node) => {setWallet(node);});
     };
 
     useEffect(() => {
@@ -204,7 +198,7 @@ const Main = () => {
                                 rel="noopener noreferrer"
                                 href={`https://bscscan.com/token/${token.token_address}?a=${wallet.holder_address}`}
                             >
-                                {shortenText(wallet.holder_address, 20)}
+                                {shortenText(wallet.holder_address, 16)}
                             </a>
                             <p>Percentage: {wallet.percentage.toFixed(2)}%</p>
                             {wallet.cluster_percentage && (

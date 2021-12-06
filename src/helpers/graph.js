@@ -1,7 +1,11 @@
 import * as d3 from "d3";
 
 const onClickHelper = (event, node, graph, onClick) => {
-    d3.selectAll(".active").attr("class", "");
+    // Remove active classes
+    d3.select("circle.active").attr("class", "");
+    d3.selectAll("line.active").attr("class", "");
+
+    event.target.classList.add("active");
 
     const visited = [node.id];
     const queue = [node.id];
@@ -30,7 +34,7 @@ const onClickHelper = (event, node, graph, onClick) => {
         node.cluster_percentage = cluster.map(h => h.percentage).reduce((prev, curr) => prev + curr);
     }
 
-    onClick(event, node, cluster);
+    onClick(node);
 };
 
 const drawGraph = (graph, onClick) => {
