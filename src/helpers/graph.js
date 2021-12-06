@@ -99,7 +99,7 @@ const drawGraph = (graph, onClick) => {
         .data(holders)
         .enter()
         .append("circle")
-        .attr("r", e => 15 * Math.sqrt(e.percentage))
+        .attr("r", e => 20 * Math.sqrt(e.percentage))
         .attr("fill", "#dd4854")
         .attr("stroke", "#dd4854")
         .call(drag(simulation))
