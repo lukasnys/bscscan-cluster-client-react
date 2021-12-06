@@ -1,5 +1,4 @@
-import "./ConnectModal.scss";
-
+import Button from './Button'
 import React from "react";
 import ReactModal from "react-modal";
 import { useMoralis } from "react-moralis";
@@ -12,24 +11,19 @@ const ConnectModal = ({ isOpen, onSuccess, setIsOpen }) => {
             <ReactModal
                 onRequestClose={() => setIsOpen(false)}
                 overlayClassName="modal-overlay"
-                className="modal-content connect-modal-content"
+                className="modal-content flex flex-col gap-2"
                 isOpen={isOpen}
             >
-                <h2 className="connect-modal-content__title">Connect your wallet</h2>
-                <div
-                    className="btn"
-                    onClick={() =>
+                <h2 className="text-xl font-title font-bold uppercase mb-4">Connect your wallet</h2>
+                <Button text="Metamask" onClick={() =>
                         authenticate({
                             onSuccess: () => {
                                 onSuccess();
                             },
                         })
-                    }
-                >
-                    Metamask
-                </div>
-                <div
-                    className="btn"
+                    } />
+                <Button
+                text="WalletConnect"
                     onClick={() =>
                         authenticate({
                             provider: "walletconnect",
@@ -39,10 +33,7 @@ const ConnectModal = ({ isOpen, onSuccess, setIsOpen }) => {
                             },
                         })
                     }
-                >
-                    WalletConnect
-                </div>
-                <span className="connect-modal-content__footer" onClick={() => setIsOpen(false)}> Close</span>
+                />
             </ReactModal>
         </div>
     );
