@@ -105,6 +105,9 @@ const drawGraph = (graph, onClick) => {
         .call(drag(simulation))
         .on("click", (e, n) => {
             onClickHelper(e, n, graph, onClick);
+        })
+        .on("mouseover", function () {
+            d3.select(this).raise();
         });
 
     const link = svg.selectAll("line").data(connections).enter().append("line");
