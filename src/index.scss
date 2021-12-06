@@ -1,6 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400&family=Raleway:wght@400;600&display=swap");
 @import "variables.module.scss";
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 * {
     padding: 0;
     margin: 0;
@@ -30,6 +34,27 @@ html {
     background: -moz-radial-gradient(circle, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
     background: -webkit-radial-gradient(circle, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
     background: radial-gradient(circle, rgba(48, 48, 48, 1) 0%, rgba(23, 23, 23, 1) 100%);
+}
+
+.scrollbar {
+    &::-webkit-scrollbar {
+        width: 20px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #d6dee1;
+        border-radius: 20px;
+        border: 6px solid transparent;
+        background-clip: content-box;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background-color: #a8bbbf;
+    }
 }
 
 .alert {
@@ -97,42 +122,6 @@ html {
     font-size: 1rem;
 
     cursor: pointer;
-}
-
-@keyframes slideInFromLeft {
-    0% {
-        transform: translateX(-100vw);
-    }
-    100% {
-        transform: translateX(0);
-    }
-}
-
-@keyframes slideInFromRight {
-    0% {
-        transform: translateX(100vw);
-    }
-    100% {
-        transform: translateX(0);
-    }
-}
-
-@keyframes slideInFromTop {
-    0% {
-        transform: translateY(-100vh);
-    }
-    100% {
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideInFromBottom {
-    0% {
-        transform: translateY(100vh);
-    }
-    100% {
-        transform: translateY(0);
-    }
 }
 
 @keyframes fadeIn {
