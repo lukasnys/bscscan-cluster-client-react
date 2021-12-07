@@ -1,51 +1,76 @@
 import * as d3 from "d3";
 
-const onClickHelper = (event, node, graph, onClick) => {
+import getColorFromCluster from "./colors";
+
+class ClusterAssignmentHelper {
+    constructor(graph) {
+        this.graph = graph;
+        this.count = 0;
+        this.map = new Map();
+
+        this.getClusterAssignment();
+    }
+
+    getClusterAssignment() {
+        for (const h of this.graph.holders) {
+            if (this.map.has(h.id)) continue;
+
+            const links = this.graph.links.filter(l => l.source === h.id || l.target === h.id);
+            if (links.length === 0) this.map.set(h.id, -1);
+            else this.BFS_util(h);
+        }
+    }
+
+    BFS_util(holder) {
+        const queue = [holder.id];
+        while (queue.length !== 0) {
+            const curr = queue.shift();
+
+            if (this.map.has(curr)) continue;
+            this.map.set(curr, this.count);
+
+            const links = this.graph.links.filter(l => l.source === curr || l.target === curr);
+            for (const link of links) {
+                const neighbor = link.source === curr ? link.target : link.source;
+                queue.push(neighbor);
+            }
+        }
+        this.count++;
+    }
+}
+
+export const onClickHelper = (node, onClick) => {
     // Remove active classes
     d3.select("circle.active").attr("class", "");
     d3.selectAll("line.active").attr("class", "");
 
-    event.target.classList.add("active");
+    d3.select(`circle[data-id="${node.id}"]`).attr("class", "active");
 
-    const visited = [node.id];
-    const queue = [node.id];
-
-    while (queue.length !== 0) {
-        const current = queue.shift();
-        const links = graph.links.filter(link => link.source.id === current || link.target.id === current);
-
-        for (const link of links) {
-            const neighbor = link.source.id === current ? link.target.id : link.source.id;
-            if (!visited.includes(neighbor)) {
-                queue.push(neighbor);
-                visited.push(neighbor);
-            }
-        }
+    if (node.cluster === -1) {
+        onClick(node);
+        return;
     }
+
+    const nodes = [];
+    d3.selectAll(`circle[data-cluster="${node.cluster}"]`).each(node => nodes.push(node));
+    const nodeIds = nodes.map(n => n.id);
 
     d3.selectAll("line")
-        .filter(link => visited.includes(link.source.id) || visited.includes(link.target.id))
+        .filter(link => nodeIds.includes(link.source.id) || nodeIds.includes(link.target.id))
         .attr("class", "active");
 
-    const cluster = graph.holders.filter(h => visited.includes(h.id));
-
-    if (cluster.length !== 1) {
-        node.cluster_quantity = cluster.map(h => h.quantity).reduce((prev, curr) => prev + curr);
-        node.cluster_percentage = cluster.map(h => h.percentage).reduce((prev, curr) => prev + curr);
-    }
+    node.cluster_quantity = nodes.map(h => h.quantity).reduce((prev, curr) => prev + curr);
+    node.cluster_percentage = nodes.map(h => h.percentage).reduce((prev, curr) => prev + curr);
 
     onClick(node);
 };
 
 const drawGraph = (graph, onClick) => {
-    const holders = graph.holders;
-    const connections = graph.links;
+    const assignClusterHelper = new ClusterAssignmentHelper(graph);
+    const clusterAssignment = assignClusterHelper.map;
 
-    // Map source, target properties => index in holders array instead of to id
-    connections.map(c => ({
-        source: holders.findIndex(h => h.id === c.source),
-        target: holders.findIndex(h => h.id === c.target),
-    }));
+    const holders = graph.holders.map(h => ({ ...h, cluster: clusterAssignment.get(h.id) }));
+    const connections = graph.links;
 
     const width = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
     const height = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
@@ -99,12 +124,17 @@ const drawGraph = (graph, onClick) => {
         .data(holders)
         .enter()
         .append("circle")
-        .attr("r", e => 15 * Math.sqrt(e.percentage))
-        .attr("fill", "#dd4854")
-        .attr("stroke", "#dd4854")
+        .attr("r", e => 20 * Math.sqrt(e.percentage))
+        .attr("fill", e => getColorFromCluster(e.cluster))
+        .attr("stroke", e => getColorFromCluster(e.cluster))
+        .attr("data-cluster", e => e.cluster)
+        .attr("data-id", e => e.id)
         .call(drag(simulation))
         .on("click", (e, n) => {
-            onClickHelper(e, n, graph, onClick);
+            onClickHelper(n, onClick);
+        })
+        .on("mouseover", function () {
+            d3.select(this).raise();
         });
 
     const link = svg.selectAll("line").data(connections).enter().append("line");
@@ -117,6 +147,8 @@ const drawGraph = (graph, onClick) => {
 
         node.attr("cx", d => d.x).attr("cy", d => d.y);
     }
+
+    return { holders, links: connections };
 };
 
 export default drawGraph;

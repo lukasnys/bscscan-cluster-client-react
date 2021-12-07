@@ -1,5 +1,3 @@
-import './LoadingModal.scss'
-
 import React from 'react'
 import ReactModal from 'react-modal'
 import spinner from '../assets/spinner.svg'
@@ -7,10 +5,10 @@ import spinner from '../assets/spinner.svg'
 const LoadingModal = ({isOpen, title, subtitle }) => {
     return (
         <div>
-            <ReactModal overlayClassName="modal-overlay" className="modal-content loading-modal-content" isOpen={isOpen}>
-                <img className="loading-modal-content__spinner" src={spinner} alt="loading-spinner" />
-                <h4>{title}</h4>
-                <p>{subtitle}</p>
+            <ReactModal style={{background: 'none'}} overlayClassName="modal-overlay" className="outline-none flex flex-col items-center bg-transparent" isOpen={isOpen}>
+                <img className="w-20 h-20 mb-8" src={spinner} alt="loading-spinner" />
+                <h4 className="text-white text-xl mb-1">{title}</h4>
+                <p className="text-white text-opacity-75">{subtitle}</p>
             </ReactModal>
         </div>
     )
