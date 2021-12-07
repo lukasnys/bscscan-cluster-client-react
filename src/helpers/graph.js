@@ -1,5 +1,7 @@
 import * as d3 from "d3";
 
+import getColorFromCluster from "./colors";
+
 class ClusterAssignmentHelper {
     constructor(graph) {
         this.graph = graph;
@@ -37,12 +39,12 @@ class ClusterAssignmentHelper {
     }
 }
 
-const onClickHelper = (event, node, graph, onClick) => {
+export const onClickHelper = (node, onClick) => {
     // Remove active classes
     d3.select("circle.active").attr("class", "");
     d3.selectAll("line.active").attr("class", "");
 
-    event.target.classList.add("active");
+    d3.select(`circle[data-id="${node.id}"]`).attr("class", "active");
 
     if (node.cluster === -1) {
         onClick(node);
@@ -117,25 +119,19 @@ const drawGraph = (graph, onClick) => {
 
     const svg = d3.select("#dataViz").append("svg").attr("width", width).attr("height", height).call(zoom).append("g");
 
-    const colors = ["red", "green", "white", "yellow", "blue", "grey", "black", "wheat"];
-
-    const getColor = e => {
-        console.log(e.id, e.cluster, colors[e.cluster]);
-        return colors[e.cluster] || "#dd4854";
-    };
-
     const node = svg
         .selectAll("circle")
         .data(holders)
         .enter()
         .append("circle")
         .attr("r", e => 20 * Math.sqrt(e.percentage))
-        .attr("fill", getColor)
-        .attr("stroke", getColor)
+        .attr("fill", e => getColorFromCluster(e.cluster))
+        .attr("stroke", e => getColorFromCluster(e.cluster))
         .attr("data-cluster", e => e.cluster)
+        .attr("data-id", e => e.id)
         .call(drag(simulation))
         .on("click", (e, n) => {
-            onClickHelper(e, n, graph, onClick);
+            onClickHelper(n, onClick);
         })
         .on("mouseover", function () {
             d3.select(this).raise();
@@ -151,6 +147,8 @@ const drawGraph = (graph, onClick) => {
 
         node.attr("cx", d => d.x).attr("cy", d => d.y);
     }
+
+    return { holders, links: connections };
 };
 
 export default drawGraph;
