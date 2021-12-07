@@ -1,5 +1,6 @@
-import axios from "axios";
 import { FORCE_GRAPH_URL, GRAPH_URL } from "../constants/constants";
+
+import axios from "axios";
 
 export const getGraph = (contract, sessionId, force = false) => {
     if (force) return forceGetGraphUtil(contract, sessionId);
