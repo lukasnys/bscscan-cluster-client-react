@@ -1,10 +1,9 @@
-import "./Pricing.scss";
-
 import React, { useEffect, useState } from "react";
 import { activateSubscription, activateTrial } from "../services/subscription.service";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useMoralis, useWeb3Transfer } from "react-moralis";
 
+import Button from "../components/Button";
 import ConnectModal from "../components/ConnectModal";
 import LoadingModal from "../components/LoadingModal";
 import Moralis from "moralis";
@@ -43,7 +42,9 @@ const Pricing = () => {
     }, [user, isAuthenticated]);
 
     const fetchSubscription = async () => {
-        if(!user || !isAuthenticated) return;
+        if(!user || !isAuthenticated) {
+            if(subscription) setSubscription();
+        };
         
         try {
             await user.fetch()
@@ -161,43 +162,42 @@ const Pricing = () => {
                 onRequestClose={() => setOpenTransaction(false)}
                 isOpen={openTransaction}
                 overlayClassName="modal-overlay"
-                className="modal-content transaction-modal-content"
+                className="modal-content text-center "
             >
-                <h2>Transaction details</h2>
-                <h4 className="subtitle">Plan</h4>
-                <p>{transactionDetails.plan === "standard" ? "Standard" : "Pro"} plan</p>
-                <h4 className="subtitle">Duration</h4>
-                <p>1 {transactionDetails.type === "monthly" ? "month" : "year"}</p>
-                <h4 className="subtitle">Price</h4>
-                <p>{transactionDetails.price}BNB</p>
-                <button onClick={() => transferBnb()} className="btn">
-                    Start transaction
-                </button>
+                <h2 className="text-xl font-bold uppercase font-title mb-4">Transaction details</h2>
+                <h4 className="text-lg uppercase text-primary">Plan</h4>
+                <p className="text-white text-md text-opacity-90 mb-2">{transactionDetails.plan === "standard" ? "Standard" : "Pro"} plan</p>
+                <h4 className="text-lg uppercase text-primary">Duration</h4>
+                <p className="text-white text-md text-opacity-90 mb-2">1 {transactionDetails.type === "monthly" ? "month" : "year"}</p>
+                <h4 className="text-lg uppercase text-primary">Price</h4>
+                <p className="text-white text-md text-opacity-90 mb-4">{transactionDetails.price}BNB</p>
+                
+                <Button onClick={() => transferBnb()} text="Start transaction" />
             </ReactModal>
 
-            <div className="pricing-page gradient-background">
-                {location && location.pathname === "/pricing" && <img onClick={() => navigate("/")} className="back" src={back} alt="back" />}
-                <img className="graph" src={graph} alt="" />
-                <h1 className="title">Pricing</h1>
+            <div className="pricing-page relative z-0 py-16 px-8 text-white min-h-full gradient-background">
+                {location && location.pathname === "/pricing" && <img onClick={() => navigate("/")} className="w-12 h-12 p-3 cursor-pointer" src={back} alt="back" />}
+                <img className="absolute -z-1 top-0 left-0 right-0 bottom-0 w-full h-full object-cover opacity-10" src={graph} alt="" />
+                <h1 className="text-6xl font-title uppercase font-bold text-center mb-16 text-white">Pricing</h1>
 
-                <div className="type-select">
+                <div className="shadow-md z-5 relative bg-dark grid grid-cols-2 max-w-lg mx-auto mb-16 rounded-full">
                     <div
                         onClick={() => setIsMonthly(true)}
-                        className={`type-select__item ${isMonthly ? "active" : ""}`}
+                        className={`cursor-pointer font-title uppercase text-center rounded-l-full py-4 px-8 sm:text-xl ${isMonthly ? "bg-primary" : ""}`}
                     >
                         Monthly
                     </div>
                     <div
                         onClick={() => setIsMonthly(false)}
-                        className={`type-select__item ${!isMonthly ? "active" : ""}`}
+                        className={`cursor-pointer font-title uppercase text-center rounded-r-full py-4 px-8 sm:text-xl ${!isMonthly ? "bg-primary" : ""}`}
                     >
                         Yearly
                     </div>
 
-                    <span>-20%</span>
+                    <span className="shadow-md z-10 px-2 py-1 absolute -top-3 -right-6 font-title font-bold text-lg bg-primary rounded-full">-20%</span>
                 </div>
 
-                <div className="plans-section">
+                <div className="grid gap-16 lg:grid-cols-3 mx-auto sm:max-w-7/10 md:max-w-1/2 lg:max-w-9/10 2xl:max-w-7/10">
                     <Plan
                         title="Standard"
                         price={isMonthly ? "0.01BNB" : "0.1BNB"}
@@ -206,7 +206,7 @@ const Pricing = () => {
                         features={["Access to cluster tool"]}
                         subType={2}
                         tag="Most popular"
-                        classes="plan--standard"
+                        classes="lg:order-2 plan--standard"
                         subscription={subscription}
                     />
                     <Plan
@@ -216,7 +216,7 @@ const Pricing = () => {
                         onClick={() => freeTrialClicked()}
                         features={["Access to cluster tool", "7 days free trial"]}
                         subType={1}
-                        classes="plan--trial"
+                        classes="lg:order-1 lg:mt-20 plan--trial"
                         subscription={subscription}
                     />
                     <Plan
@@ -226,7 +226,7 @@ const Pricing = () => {
                         onClick={() => proClicked()}
                         features={["Access to cluster tool", "Force refresh tokens"]}
                         subType={3}
-                        classes="plan--pro"
+                        classes="lg:order-3 lg:mt-20 plan--pro"
                         subscription={subscription}
                     />
                 </div>

@@ -1,5 +1,3 @@
-import "./Main.scss";
-
 import { NavLink, useLocation } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import { addRecent, removeRecent } from "../services/localstorage.service";

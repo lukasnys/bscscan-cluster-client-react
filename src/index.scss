@@ -124,11 +124,32 @@ html {
     cursor: pointer;
 }
 
-@keyframes fadeIn {
-    0% {
-        opacity: 0;
+#dataViz,
+svg {
+    height: 100vh;
+    width: 100vw;
+}
+
+circle {
+    fill-opacity: 0.25;
+    stroke-width: 1.5px;
+
+    &:hover {
+        fill-opacity: 0.75;
+        stroke: white;
     }
-    100% {
-        opacity: 1;
+
+    &.active {
+        fill-opacity: 0.75;
+        stroke-width: 3px;
+        stroke: white;
     }
+}
+
+line {
+    stroke: rgba(255, 255, 255, 0.5);
+}
+
+line.active {
+    stroke: white;
 }
