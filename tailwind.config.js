@@ -3,10 +3,6 @@ module.exports = {
     purge: [],
     darkMode: false, // or 'media' or 'class'
     theme: {
-        fontFamily: {
-            title: ["Montserrat", "system-ui"],
-            content: ["Poppins", "system-ui"],
-        },
         textColor: theme => ({
             ...theme("colors"),
             primary: "#ff5959",
@@ -21,6 +17,10 @@ module.exports = {
             "3/4": "75%",
         },
         extend: {
+            fontFamily: {
+                title: ["Montserrat", "system-ui"],
+                content: ["Poppins", "system-ui"],
+            },
             height: {
                 fit: "fit-content",
             },
