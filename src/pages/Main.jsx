@@ -102,7 +102,7 @@ const Main = () => {
     };
 
     const onClickListItem = wallet => {
-        if (wallet.name || wallet.isContract) return;
+        if (wallet.name || wallet.is_contract) return;
         onClickHelper(wallet, () => setWallet(wallet));
     };
 
@@ -207,12 +207,12 @@ const Main = () => {
                                     <div
                                         onClick={() => onClickListItem(holder)}
                                         className={`px-4 py-2 flex justify-between items-center gap-8 font-mono text-white ${
-                                            holder.name || holder.isContract ? "text-opacity-60" : "text-opacity-90 cursor-pointer hover:bg-darkHover"
+                                            (holder.name || holder.is_contract) ? "text-opacity-60" : "text-opacity-90 cursor-pointer hover:bg-darkHover"
                                         }`}
                                     >
                                         <span>
                                             #{holder.id}{" "}
-                                            {!holder.name && !holder.isContract ? (
+                                            {!holder.name && !holder.is_contract ? (
                                                 <div
                                                     style={{
                                                         backgroundColor: getColorFromCluster(holder.cluster) + "33",
