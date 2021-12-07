@@ -155,7 +155,7 @@ const Main = () => {
                         <div className="px-8 py-6 rounded-2xl bg-dark bg-opacity-90 w-max text-white">
                             <div className="flex justify-between items-center mb-2 gap-4">
                                 <h2 className="text-white whitespace-nowrap font-bold text-xl">Selected wallet</h2>
-                                <img className="w-8 h-8 p-2" src={close} alt="Close" onClick={deselectCluster} />
+                                <img className="w-8 h-8 p-2 cursor-pointer" src={close} alt="Close" onClick={deselectCluster} />
                             </div>
                             <a
                                 className="text-white text-opacity-75 hover:underline"
