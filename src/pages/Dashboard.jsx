@@ -78,12 +78,12 @@ const Dashboard = () => {
             <LoadingModal isOpen={loading} />
 
             <div className="flex justify-between items-center mb-16">
-                <NavLink to="/" className="cursor-pointer flex items-center gap-4 bg-dark bg-darkHover rounded-xl">
+                <NavLink to="/" className="cursor-pointer flex items-center gap-4 bg-dark hover:bg-darkHover rounded-xl">
                     <img className="w-12 h-12 p-3" src={backIcon} alt="logout" />
                     <span className="hidden text-lg text-white font-title font-bold uppercase md:inline md:mr-4">Back</span>
                 </NavLink>
                 <h1 className="text-2xl font-title uppercase font-bold text-center text-white sm:text-3xl md:text-5xl lg:text-6xl">Dashboard</h1>
-                <div onClick={logout} className="cursor-pointer flex items-center gap-4 bg-dark bg-darkHover rounded-xl">
+                <div onClick={logout} className="cursor-pointer flex items-center gap-4 bg-dark hover:bg-darkHover rounded-xl">
                     <span className="hidden text-lg text-white font-title font-bold uppercase md:inline md:ml-4">Logout</span>
                     <img className="w-12 h-12 p-3" src={logoutIcon} alt="logout" />
                 </div>
