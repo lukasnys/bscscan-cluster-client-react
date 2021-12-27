@@ -12,7 +12,7 @@ const Token = ({ token, onClick, onDelete }) => {
     }
 
     return (
-        <div onClick={() => onClick(token)} key={token.token_address} className="text-white cursor-pointer bg-dark px-8 py-6 rounded-2xl">
+        <div onClick={() => onClick(token)} key={token.token_address} className="text-white cursor-pointer bg-dark hover:bg-darkHover px-8 py-6 rounded-2xl">
             <div className="mb-1 flex justify-between items-center gap-6">
                 <h2 className="text-lg font-bold">{token.name}</h2>
                 {onDelete && <img className="w-8 h-8 p-2" src={close} alt="remove" onClick={deleteToken} />}
