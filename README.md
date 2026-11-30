@@ -1,70 +1,58 @@
-# Getting Started with Create React App
+# BscScan Cluster — Client
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> Front end for **BscScan Cluster**, a side project I built and ran in late 2021. It found hidden wallet clusters behind BEP-20 tokens on the BNB Smart Chain.
+> Back end: [bscscan-cluster-server](https://github.com/lukasnys/bscscan-cluster-server)
 
-## Available Scripts
+**Status:** archived. The app is no longer live and the code is kept here as a portfolio piece.
 
-In the project directory, you can run:
+<!-- TODO: add a screenshot / GIF of the cluster graph here -->
 
-### `npm start`
+## What it was
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Token holder lists on BscScan look like many independent wallets. Often a few of those "holders" are the same person, who has spread their supply across wallets that fund each other.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+BscScan Cluster drew a token's top 150 holders as an interactive force-directed graph. Wallets that had sent BNB to each other were linked, so those hidden clusters stood out right away.
 
-### `npm test`
+## Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Interactive cluster graph** built with D3's force layout:
+  - nodes sized by their share of the supply
+  - clusters colour-coded
+  - drag and zoom
+- **Cluster totals.** Click a wallet to see the combined holdings of its whole cluster, which shows how much of the supply one group really controls.
+- **Holder and transaction views:** click a wallet to see its links and transfers, with direct links to BscScan.
+- **Wallet login** with MetaMask or WalletConnect. No email or password.
+- **Crypto-native subscriptions.** Users picked a plan, paid in BNB from their connected wallet, and the server verified the transaction on-chain before it unlocked the app. There was a 7-day free trial, a Standard plan and a Pro plan.
+- **Recent tokens**, remembered in the browser for quick switching.
+- **Protected routes** that send users without a valid subscription to the pricing page.
 
-### `npm run build`
+## Technical highlights
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **D3 inside React.** React renders the page and D3 draws the graph into its own container. The graph code finds connected components, so each cluster gets its own colour and its holdings are summed.
+- **Web3 in the browser.** Wallet login and the BNB payment both go through `react-moralis`. The payment's transaction hash is passed to the back end for verification.
+- **Styling migration.** The UI started in plain Sass and moved fully to Tailwind CSS through CRACO, with a custom theme, fonts and entrance animations.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Tech stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+React 17 · React Router 6 · D3 7 · Tailwind CSS · Sass · Moralis / react-moralis · WalletConnect · Axios · CRACO · deployed as a static SPA on Apache
 
-### `npm run eject`
+## Project structure
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```
+src/
+  App.js              Providers (Moralis, alerts) and routes
+  pages/              Home, Pricing, Dashboard, Main (graph view), PrivateRoute
+  components/         Modals, plan cards, token list
+  helpers/graph.js    D3 force-graph rendering
+  services/           API calls and localStorage
+  constants/          API endpoints
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Running it locally
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+The hosted services it depended on have changed, so it won't fully work today. To get the UI running:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm install   # requires Node 14 or 16
+npm start     # http://localhost:3000
+```
