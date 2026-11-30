@@ -3,9 +3,19 @@
 > Front end for **BscScan Cluster**, a side project I built and ran in late 2021. It found hidden wallet clusters behind BEP-20 tokens on the BNB Smart Chain.
 > Back end: [bscscan-cluster-server](https://github.com/lukasnys/bscscan-cluster-server)
 
-**Status:** archived. The app is no longer live and the code is kept here as a portfolio piece.
+**Status:** archived. The original app is no longer live, but you can try it with mock data in the **[live demo](https://bscscan-cluster.netlify.app/)**.
 
-<!-- TODO: add a screenshot / GIF of the cluster graph here -->
+![Selecting a wallet highlights its whole cluster; dragging a node pulls the connected wallets along](docs/screenshots/demo.gif)
+
+| Cluster graph | Wallet transactions |
+| --- | --- |
+| ![Token graph with the largest cluster selected, controlling 15% of supply](docs/screenshots/graph.png) | ![BNB transfers between the selected wallet and its cluster](docs/screenshots/transactions.png) |
+| **Wallet list** | **Dashboard** |
+| ![Top holders list with cluster colours](docs/screenshots/wallet-list.png) | ![Token search, wallet tokens and recent searches](docs/screenshots/dashboard.png) |
+| **Home** | **Pricing** |
+| ![Landing page](docs/screenshots/home.png) | ![Trial, Standard and Pro plans paid in BNB](docs/screenshots/pricing.png) |
+
+<sub>Screenshots are from the demo. Every token, wallet and transaction in them is randomly generated.</sub>
 
 ## What it was
 
