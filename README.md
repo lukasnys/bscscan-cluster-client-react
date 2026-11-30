@@ -60,9 +60,10 @@ src/
 
 ## Running it locally
 
-The hosted services it depended on have changed, so it won't fully work today. To get the UI running:
+The hosted services it depended on have changed, so the real app won't fully work today. Demo mode replaces them with local mocks (see [`src/demo`](src/demo/README.md)):
 
 ```bash
-npm install   # requires Node 14 or 16
-npm start     # http://localhost:3000
+npm install          # Node 16, see .nvmrc
+npm run start:demo   # http://localhost:3000, mock data
+npm start            # the original app; needs the back end and Moralis
 ```
