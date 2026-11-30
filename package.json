@@ -23,7 +23,9 @@
     "build": "craco build",
     "build-production": "craco build && rm -rf /var/www/html/* && mv build/* /var/www/html && cp public/.htaccess /var/www/html/",
     "test": "craco test",
-    "eject": "craco eject"
+    "eject": "craco eject",
+    "start:demo": "REACT_APP_DEMO=true craco start",
+    "build:demo": "REACT_APP_DEMO=true craco build"
   },
   "eslintConfig": {
     "extends": [
